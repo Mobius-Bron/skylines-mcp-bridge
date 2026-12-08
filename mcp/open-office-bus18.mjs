@@ -1,0 +1,8 @@
+import{Workflow}from'./workflow.mjs';import{queryGame as q}from'./bridge-client.mjs';import{writeFile}from'node:fs/promises';
+const f=await Workflow.open('west-metro-former-factory-office-bus18'),before=(await q('get_live_building_diagnostics',{building_id:39940})).data;
+const stops=[[17624,-1332,-406],[18732,-1114,-312],[11559,-886,-480],[36778,-886,-656],[25698,-1000,-664],[8359,-1114,-492],[17624,-1332,-394]];
+let id;for(const[i,[segment_id,x,z]]of stops.entries()){const args={segment_id,x,z},r=await f.mutate('stop_'+i,i===0?'create_live_bus_line':'add_live_bus_stop',i===0?{name:'18 西城地铁办公接驳',...args}:{line_id:id,...args});id=r.line_id;}
+await f.mutate('finish','finish_live_bus_line',{line_id:id});const samples=[];let last;
+for(let i=0;i<30;i++){last=(await q('get_live_line_paths',{line_id:id})).data;samples.push({at:new Date().toISOString(),...last});if(i>=2&&last.all_paths_ready&&last.line.vehicles>0)break;await new Promise(r=>setTimeout(r,1500));}
+const after=(await q('get_live_building_diagnostics',{building_id:39940})).data;await writeFile('artifacts/verification/office-bus18-real-opening.json',JSON.stringify({at:new Date().toISOString(),line_id:id,before,after,samples,route:(await q('get_live_line_routes',{line_id:id})).data},null,2));f.record.line_id=id;await f.persist();if(!last.line.vehicles||last.line.length>5000)throw new Error('Inspect new bus dispatch or detour');await f.finish();console.log(JSON.stringify({line:last.line,score_before:before.native_office_service_score,score_after:after.native_office_service_score,public_transport_before:before.local_resources.PublicTransport,public_transport_after:after.local_resources.PublicTransport}));
+

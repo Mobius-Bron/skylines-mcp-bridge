@@ -1,0 +1,1 @@
+import{queryGame as q}from'./bridge-client.mjs';for(const name of ['highschool_EU','Elementary_School_EU','medicalclinicEU','Metro Entrance']){const p=(await q('get_live_prefab',{name})).data;console.log(JSON.stringify({name,width:p.width,length:p.length,height:p.max_height_offset}));}

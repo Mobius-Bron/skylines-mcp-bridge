@@ -1,0 +1,11 @@
+import{Workflow}from'./workflow.mjs';import{surveyNetworks}from'./city-survey.mjs';import{queryGame as q}from'./bridge-client.mjs';
+const f=await Workflow.open('south-ridge-garden-walking-bus-and-natural-housing');
+for(const x of[-700,-500,-300])for(const[start_z,end_z]of[[-1816,-1984],[-2016,-2184]])await f.network('walk_'+x+'_'+start_z,{prefab:'Pedestrian Pavement',start_x:x,start_z,end_x:x,end_z},{live:true});
+const nets=(await surveyNetworks()).data.items.filter(x=>/Road/.test(x.prefab));function nearest(x,z){return nets.map(s=>{const dx=s.end.x-s.start.x,dz=s.end.z-s.start.z,t=Math.max(.08,Math.min(.92,((x-s.start.x)*dx+(z-s.start.z)*dz)/(dx*dx+dz*dz)));return{s,d:Math.hypot(s.start.x+t*dx-x,s.start.z+t*dz-z)};}).sort((a,b)=>a.d-b.d)[0].s.segment_id;}
+let id;for(const[i,[x,z]]of[[-504,-1794],[-720,-1794],[-806,-1900],[-806,-2100],[-680,-2206],[-360,-2206],[-194,-2100],[-194,-1900],[-360,-1794]].entries()){const a={segment_id:nearest(x,z),x,z};const r=await f.mutate('bus_stop_'+i,i===0?'create_live_bus_line':'add_live_bus_stop',i===0?{name:'11 南岭花园接驳',...a}:{line_id:id,...a});id=r.line_id;}await f.mutate('bus_close','finish_live_bus_line',{line_id:id});
+const d=await f.mutate('district','create_live_district',{name:'南岭花园',min_x:-856,min_z:-2380,max_x:-144,max_z:-1660});for(const policy of ['FreeTransport','RecreationBoost','Recycling'])await f.mutate('policy_'+policy,'set_live_policy',{district_id:d.district_id,policy,enabled:true});
+const commercial=await f.mutate('neighborhood_shops','paint_zones',{min_x:-788,min_z:-1988,max_x:-212,max_z:-1964,zone:'CommercialLow'});
+const north=await f.mutate('north_three_apartment_blocks','paint_zones',{min_x:-788,min_z:-1988,max_x:-212,max_z:-1812,zone:'ResidentialHigh'});
+const south=await f.mutate('southwest_two_apartment_blocks','paint_zones',{min_x:-788,min_z:-2188,max_x:-412,max_z:-2012,zone:'ResidentialHigh'});
+const garden=await f.mutate('southeast_lowrise_garden','paint_zones',{min_x:-388,min_z:-2188,max_x:-212,max_z:-2012,zone:'ResidentialLow'});
+console.log(JSON.stringify({district:d,line:id,zoned:{commercial:commercial.changed_cells,north_high:north.changed_cells,south_high:south.changed_cells,low_garden:garden.changed_cells}}));await f.finish();

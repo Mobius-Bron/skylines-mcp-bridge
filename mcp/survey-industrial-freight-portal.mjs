@@ -1,0 +1,3 @@
+import{surveyNetworks}from'./city-survey.mjs';import{writeFile}from'node:fs/promises';
+const all=(await surveyNetworks()).data.items,roads=all.filter(s=>/Road/.test(s.prefab)&&!/Highway/.test(s.prefab)&&[s.start,s.end].some(p=>p.x>-1800&&p.x<-1180&&p.z>-1120&&p.z<-900));const nodes=new Map();for(const s of roads)for(const k of['start','end'])if(s[k].x>-1820&&s[k].x<-1180&&s[k].z>-1120&&s[k].z<-900)nodes.set(s[k+'_node'],s[k]);
+const result=[...nodes].map(([id,p])=>({id,p,incident:all.filter(s=>s.start_node===id||s.end_node===id).map(s=>({id:s.segment_id,prefab:s.prefab,other:s.start_node===id?s.end:s.start}))}));await writeFile('artifacts/verification/industrial-freight-portal-nodes.json',JSON.stringify(result,null,2));console.log(JSON.stringify(result));

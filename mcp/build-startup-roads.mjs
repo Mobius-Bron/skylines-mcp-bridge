@@ -1,0 +1,17 @@
+import { Workflow } from './workflow.mjs';
+import { queryGame } from './bridge-client.mjs';
+const city = (await queryGame('get_city_summary')).data;
+if (city.city_name !== '澄湾' || city.map_name !== 'Grand River' || !city.paused || city.money_display < 50000) throw new Error('Expected paused 澄湾 Grand River with at least 50000 funds');
+const flow = await Workflow.open('startup-roads');
+await flow.network('incoming', { prefab: 'Basic Road', start_x: 73.69387, start_z: 864.0295, end_x: 74, end_z: 700 });
+await flow.network('entry_street', { prefab: 'Basic Road', start_x: 74, start_z: 700, end_x: 240, end_z: 700 });
+await flow.network('outgoing', { prefab: 'Basic Road', start_x: 106.601, start_z: 875.3897, end_x: 240, end_z: 840 });
+await flow.network('outgoing_link', { prefab: 'Basic Road', start_x: 240, start_z: 840, end_x: 240, end_z: 700 });
+await flow.network('north_street', { prefab: 'Basic Road', start_x: 240, start_z: 700, end_x: 480, end_z: 700 });
+await flow.network('east_north', { prefab: 'Basic Road', start_x: 480, start_z: 700, end_x: 480, end_z: 500 });
+await flow.network('middle_street', { prefab: 'Basic Road', start_x: 480, start_z: 500, end_x: 240, end_z: 500 });
+await flow.network('west_north', { prefab: 'Basic Road', start_x: 240, start_z: 500, end_x: 240, end_z: 700 });
+await flow.network('west_south', { prefab: 'Basic Road', start_x: 240, start_z: 500, end_x: 240, end_z: 300 });
+await flow.network('south_street', { prefab: 'Basic Road', start_x: 240, start_z: 300, end_x: 480, end_z: 300 });
+await flow.network('east_south', { prefab: 'Basic Road', start_x: 480, start_z: 300, end_x: 480, end_z: 500 });
+await flow.finish();

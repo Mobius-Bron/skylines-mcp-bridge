@@ -1,0 +1,12 @@
+import{Workflow}from'./workflow.mjs';import{queryGame}from'./bridge-client.mjs';
+const flow=await Workflow.open('west-metro-hub-targeted-redevelopment');
+const before=(await queryGame('get_city_summary')).data;
+const b=(await queryGame('get_buildings',{min_x:-1340,min_z:-430,max_x:-1300,max_z:-400,limit:50})).data.items.find(x=>x.building_id===31750);
+if(!b||!/^L\d/.test(b.prefab)||Math.hypot(b.position.x+1324,b.position.z+416)>1)throw new Error('Planned house target changed; inspect instead of demolishing');
+await flow.mutate('pause','set_simulation',{paused:true,speed:3});
+const quote=await flow.mutate('quote','preview_live_building_removal',{building_id:b.building_id});
+if(quote.service!=='Residential')throw new Error('Expected residential redevelopment target');
+console.log(JSON.stringify(await flow.mutate('clear_house','remove_live_building',{quote_id:quote.quote_id,allow_occupied:true,allow_service_or_original:false})));
+const station=await flow.building('station',{prefab:'Metro Entrance',x:-1320,z:-424,angle:0},{live:true,budget:1500000});
+console.log(JSON.stringify({station_id:station.details.building_id,cleared_house:b.building_id}));
+if(!before.paused)await flow.mutate('resume','set_simulation',{paused:false,speed:3});await flow.finish();

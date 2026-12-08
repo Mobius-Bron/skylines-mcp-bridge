@@ -1,0 +1,1 @@
+import{queryGame as q}from'./bridge-client.mjs';const b=(await q('get_buildings',{min_x:-550,min_z:-1820,max_x:-450,max_z:-1740,limit:50})).data.items.find(x=>x.building_id===26532);console.log(JSON.stringify(b?.network_nodes.filter(n=>n.prefab==='Metro Station Track')));

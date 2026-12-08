@@ -1,0 +1,1 @@
+import{readFile}from'node:fs/promises';const r=JSON.parse(await readFile('artifacts/verification/director-1796676487163.json','utf8'));console.log(JSON.stringify({last_audit:r.samples.toReversed().find(s=>s.audit)?.audit}));

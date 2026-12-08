@@ -1,0 +1,2 @@
+import{queryGame as q}from'./bridge-client.mjs';import{readFile}from'node:fs/promises';
+const before=JSON.parse(await readFile('docs/城市运营/数据/成就状态.json','utf8'));const old=before.items??before.data?.items??[];const ids=new Set(old.filter(x=>x.achieved).map(x=>x.id));const a=(await q('get_achievements')).data;console.log(JSON.stringify({new_flags:a.items.filter(x=>x.achieved&&!ids.has(x.id)),completed:a.items.filter(x=>x.achieved).map(x=>({id:x.id,name:x.name}))}));

@@ -1,0 +1,8 @@
+import{queryGame as q}from'./bridge-client.mjs';import{Workflow}from'./workflow.mjs';import{readFile,writeFile}from'node:fs/promises';
+const f=await Workflow.open('m2-through-extension-to-qingyan-business');const samples=JSON.parse(await readFile('artifacts/verification/m2-qingyan-operating-paths.json','utf8'));
+for(let i=0;i<10;i++){samples.push({at:new Date().toISOString(),...(await q('get_live_line_paths',{line_id:48})).data});await new Promise(r=>setTimeout(r,1500));}
+const counts=new Map();for(const s of samples)for(const p of s.paths){const r=counts.get(p.segment_id)??{segment:p.segment_id,ready_samples:0,pending_samples:0,failures:0,path_ids:new Set()};r.ready_samples+=Number(p.ready);r.pending_samples+=Number(p.flags.includes('WaitingPath'));r.failures+=Number(p.flags.includes('PathFailed'));r.path_ids.add(p.path_id);counts.set(p.segment_id,r);}
+const stats=[...counts.values()].map(r=>({...r,path_ids:[...r.path_ids]})),station=(await q('get_live_facility_status',{building_id:37130})).data,last=samples.at(-1);
+await writeFile('artifacts/verification/m2-qingyan-sustained-path-review.json',JSON.stringify({at:new Date().toISOString(),stats,station,samples},null,2));
+console.log(JSON.stringify({stats,station:station.status,vehicles:last.line.vehicles,length:last.line.length}));
+if(stats.some(s=>s.failures||s.ready_samples<3))throw new Error('Some directions still need inspection');f.record.final_line=last.line;f.record.verification={every_segment_ready_at_least_three_samples:true,all_paths_simultaneously_ready_samples:samples.filter(s=>s.all_paths_ready).length,station:station.status};await f.finish();

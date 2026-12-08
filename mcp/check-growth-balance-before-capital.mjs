@@ -1,0 +1,1 @@
+import{queryGame as q}from'./bridge-client.mjs';const a=(await q('get_live_city_audit')).data;console.log(JSON.stringify({unemployment:a.unemployment_percent,workers:a.workers,workplaces:a.workplaces,education:a.education_employment_native,waste_generation:a.garbage_generation_per_week,waste_potential:a.garbage_potential_processing_per_week_when_stocked}));

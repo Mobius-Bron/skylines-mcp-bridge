@@ -1,0 +1,10 @@
+import{Workflow}from'./workflow.mjs';
+const f=await Workflow.open('east-port-south-resource-and-collection-reserve');
+await f.network('resource_access_beyond_park',{prefab:'Small 4 Lane Road',start_x:2780,start_z:-1720,end_x:2800,end_z:-1800},{live:true});
+await f.network('resource_service_street',{prefab:'Small 4 Lane Road',start_x:2800,start_z:-1800,end_x:2800,end_z:-2280},{live:true});
+await f.network('resource_water_access',{prefab:'Water Pipe',start_x:2780,start_z:-1720,end_x:2800,end_z:-1800},{live:true});
+await f.network('resource_water_street',{prefab:'Water Pipe',start_x:2800,start_z:-1800,end_x:2800,end_z:-2280},{live:true});
+for(const[label,x,z,angle]of[['west_north',2776,-1940,270],['west_south',2776,-2060,270],['east_processing',2824,-2000,90]])await f.building(label,{prefab:'Combustion Plant',x,z,angle},{live:true,budget:3000000});
+await f.building('landfill_east_reserve',{prefab:'Landfill Site',x:2824,z:-2180,angle:90},{live:true,budget:400000});
+await f.network('processing_power_outer_turn',{prefab:'Power Line',start_x:2840,start_z:-1840,end_x:2860,end_z:-1880},{live:true});
+await f.network('processing_power_terminal',{prefab:'Power Line',start_x:2860,start_z:-1880,end_x:2856,end_z:-2000},{live:true});await f.finish();

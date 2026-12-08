@@ -1,0 +1,10 @@
+import{writeFile}from'node:fs/promises';
+import{queryGame as q}from'./bridge-client.mjs';
+import{surveyBuildings}from'./city-survey.mjs';
+const [city,audit,economy,progression,tiles,buildings,transport]=await Promise.all([q('get_city_summary'),q('get_live_city_audit'),q('get_economy'),q('get_progression'),q('get_live_tiles'),surveyBuildings(),q('get_live_transport')]);
+const offices=buildings.data.items.filter(b=>/office/i.test(b.prefab)&&b.position.x<-2500&&b.position.z>-950&&b.position.z<-450);
+const landmarkIds=[27199,33147,44866,27879,29858,31332,9264,6623];
+const landmarks=buildings.data.items.filter(b=>landmarkIds.includes(b.building_id));
+const report={at:new Date().toISOString(),city:city.data,audit:audit.data,economy:economy.data,progression:progression.data,tiles:tiles.data,office_court:offices,landmarks,rail_stations:buildings.data.items.filter(b=>/Train Station|Cargo Train Terminal/.test(b.prefab)),transport:transport.data};
+await writeFile('artifacts/verification/growth-and-landmarks-current.json',JSON.stringify(report,null,2));
+console.log(JSON.stringify({city:city.data,office_court_count:offices.length,office_court:offices.map(b=>({id:b.building_id,prefab:b.prefab,problems:b.problems})),rail_stations:report.rail_stations,landmarks:landmarks.map(b=>({id:b.building_id,prefab:b.prefab,problems:b.problems})),tiles:tiles.data,economy:economy.data},null,2));

@@ -1,0 +1,10 @@
+import{Workflow}from'./workflow.mjs';import{queryGame as q}from'./bridge-client.mjs';
+const f=await Workflow.open('east-station-stadium-and-short-pedestrian-crossing');
+const nodes=(await q('get_network_nodes',{min_x:1359,min_z:715,max_x:1361,max_z:735,filter:'Road',limit:20})).data.items;
+const n=nodes.sort((a,b)=>Math.abs(a.position.z-724)-Math.abs(b.position.z-724))[0];if(!n)throw new Error('Real station avenue crossing node missing');
+await f.network('short_square_access',{prefab:'Basic Road',start_x:n.position.x,start_z:n.position.z,start_node:n.node_id,end_x:1400,end_z:n.position.z},{live:true});
+await f.building('stadium',{prefab:'Stadium',x:1384,z:820,angle:90},{live:true,budget:20000000});
+const poles=(await q('get_network_nodes',{min_x:1430,min_z:755,max_x:1650,max_z:905,filter:'Power Line',limit:100})).data.items;
+const p=poles.sort((a,b)=>Math.abs(a.position.z-804)-Math.abs(b.position.z-804))[0];if(!p)throw new Error('Stadium power source missing');
+await f.network('stadium_east_power_terminal',{prefab:'Power Line',start_x:p.position.x,start_z:p.position.z,start_node:p.node_id,end_x:1440,end_z:820},{live:true});
+await f.finish();

@@ -1,0 +1,3 @@
+import{queryGame as q}from'./bridge-client.mjs';import{writeFile}from'node:fs/promises';
+const result={at:new Date().toISOString(),prefabs:[],conditions:[]};for(const name of['Eden Project','Nuclear Power Plant']){const p=(await q('get_live_prefab',{name})).data;result.prefabs.push(p);if(p.milestone)result.conditions.push((await q('get_live_progression_conditions',{filter:p.milestone,limit:100})).data);}
+result.progression=(await q('get_progression')).data;await writeFile('artifacts/verification/green-monument-unlock-path.json',JSON.stringify(result,null,2));console.log(JSON.stringify({prefabs:result.prefabs.map(p=>({name:p.name,owned:p.owned_content_available,unlocked:p.unlocked,milestone:p.milestone})),conditions:result.conditions}));

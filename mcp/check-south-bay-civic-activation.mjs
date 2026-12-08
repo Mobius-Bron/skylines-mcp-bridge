@@ -1,0 +1,3 @@
+import{queryGame as q}from'./bridge-client.mjs';import{readFile,writeFile}from'node:fs/promises';
+const built=JSON.parse(await readFile('artifacts/workflows/south-bay-civic-exhibition-metro-and-water-reserve.json','utf8')).facilities,items=[];for(const[role,b]of Object.entries(built)){const s=(await q('get_live_facility_status',{building_id:b.building_id})).data;items.push({role,id:b.building_id,prefab:b.prefab,flags:s.flags,problems:s.problems,status:s.status});}
+const report={at:new Date().toISOString(),items,services:(await q('get_city_services')).data};await writeFile('artifacts/verification/south-bay-civic-activation-current.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report));

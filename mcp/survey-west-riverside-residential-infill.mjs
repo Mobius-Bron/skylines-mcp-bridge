@@ -1,0 +1,5 @@
+import{queryGame as q}from'./bridge-client.mjs';import{writeFile}from'node:fs/promises';
+const bounds={min_x:-1900,min_z:60,max_x:-900,max_z:430};const b=(await q('get_buildings',{...bounds,limit:500})).data,n=(await q('get_networks',{...bounds,limit:1000})).data,samples=[];
+for(const x of[-1800,-1600,-1400,-1200,-1000])for(const z of[144,240,320,368])samples.push({x,z,...(await q('sample_terrain',{x,z})).data});
+const bus=(await q('get_live_line_paths',{line_id:124})).data;const report={at:new Date().toISOString(),b,n,samples,bus};await writeFile('artifacts/verification/west-riverside-infill-survey.json',JSON.stringify(report,null,2));
+console.log(JSON.stringify({samples,buildings:b.items.filter(b=>!['Electricity Pole','Water Pipe Junction'].includes(b.prefab)).map(b=>({id:b.building_id,p:b.prefab,position:b.position})),networks:n.items.filter(s=>/Road|Power Line|Highway|Train.*Track/.test(s.prefab)).map(s=>({id:s.segment_id,p:s.prefab,a:s.start,b:s.end,an:s.start_node,bn:s.end_node})),bus:bus.line}));

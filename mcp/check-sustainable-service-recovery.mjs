@@ -1,0 +1,2 @@
+import{queryGame as q}from'./bridge-client.mjs';
+const s=(await q('get_live_facility_status',{building_id:31917})).data,a=(await q('get_live_city_audit')).data;console.log(JSON.stringify({cemetery:{flags:s.flags,deathcare:s.deathcare,vehicles:s.own_vehicle_count,status:s.status},waste:{generation:a.garbage_generation_per_week,effective:a.garbage_effective_processing_per_week,potential:a.garbage_potential_processing_per_week_when_stocked},buried:a.buried,capacity:a.burial_capacity,dead:a.waiting_dead,unemployment:a.unemployment_percent}));

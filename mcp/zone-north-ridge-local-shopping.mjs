@@ -1,0 +1,1 @@
+import{Workflow}from'./workflow.mjs';const f=await Workflow.open('north-ridge-local-shopping-frontages');for(const[label,min_x,max_x]of[['west_shops',-884,-612],['east_shops',-388,-212]]){const r=await f.mutate(label,'paint_zones',{min_x,max_x,min_z:-1588,max_z:-1564,zone:'CommercialLow'});console.log(JSON.stringify({label,cells:r.changed_cells}));}await f.finish();

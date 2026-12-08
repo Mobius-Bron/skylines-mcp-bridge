@@ -1,0 +1,10 @@
+import{Workflow}from'./workflow.mjs';import{queryGame as q}from'./bridge-client.mjs';
+const f=await Workflow.open('west-regional-fire-and-police-headquarters');
+await f.network('civic_avenue_east',{prefab:'Small 4 Lane Road',start_x:-1880,start_z:320,end_x:-1600,end_z:320},{live:true});
+await f.network('civic_water_east',{prefab:'Water Pipe',start_x:-1880,start_z:320,end_x:-1600,end_z:320},{live:true});
+await f.building('regional_fire',{prefab:'Fire_Station_EU',x:-1800,z:344,angle:180},{live:true,budget:6000000});await f.building('regional_police',{prefab:'Police Headquarters EU',x:-1700,z:344,angle:180},{live:true,budget:6000000});
+const n=(await q('get_network_nodes',{min_x:-1800,min_z:78,max_x:-1796,max_z:82,filter:'Power Line',limit:10})).data.items.find(n=>n.segments.length);if(!n)throw new Error('Existing northbay live feed missing');
+await f.network('northbay_feed_approach',{prefab:'Power Line',start_x:n.position.x,start_z:n.position.z,start_node:n.node_id,end_x:-1760,end_z:200},{live:true});
+await f.network('headquarters_south_pole',{prefab:'Power Line',start_x:-1760,start_z:200,end_x:-1760,end_z:280},{live:true});
+await f.network('headquarters_clear_avenue_span',{prefab:'Power Line',start_x:-1760,start_z:280,end_x:-1760,end_z:360},{live:true});
+await f.finish();console.log(JSON.stringify({fire:f.record.steps.regional_fire_apply.operation.result.details,police:f.record.steps.regional_police_apply.operation.result.details}));

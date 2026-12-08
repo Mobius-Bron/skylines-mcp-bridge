@@ -1,0 +1,10 @@
+import { Workflow } from './workflow.mjs';
+import { queryGame } from './bridge-client.mjs';
+const city = (await queryGame('get_city_summary')).data;
+if (!city.paused || city.money_display < 65000) throw new Error('Require paused city and civic budget');
+const flow = await Workflow.open('opposite-bank-civic-centre');
+await flow.building('high_school',{prefab:'highschool_EU',x:-360,z:-472,angle:180},{live:true,budget:2400000});
+await flow.building('clinic',{prefab:'medicalclinicEU',x:-360,z:-524,angle:0},{live:true,budget:1000000});
+await flow.building('fire',{prefab:'firehouse_EU',x:-432,z:-524,angle:0},{live:true,budget:1200000});
+await flow.building('police',{prefab:'police_station_EU',x:-288,z:-524,angle:0},{live:true,budget:1200000});
+await flow.finish();

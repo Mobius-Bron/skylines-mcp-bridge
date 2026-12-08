@@ -1,0 +1,5 @@
+import{queryGame as q}from'./bridge-client.mjs';import{writeFile}from'node:fs/promises';
+const out={};for(const name of ['ScienceCenter','Modern Art Museum','10thAnniversary Park','Water Treatment Plant'])out[name]=(await q('get_live_prefab',{name})).data;
+out.conditions=(await q('get_live_progression_conditions',{filter:'Science',limit:40})).data;
+const services=[];for(const building_id of[28999,29180,27747,4802,43778]){const s=(await q('get_live_facility_status',{building_id})).data;services.push({id:building_id,flags:s.flags,problems:s.problems,status:s.status,vehicles:s.own_vehicle_count});}out.services=services;out.audit=(await q('get_live_city_audit')).data;
+await writeFile('artifacts/verification/post-cargo-and-deathcare-review.json',JSON.stringify(out,null,2));console.log(JSON.stringify({prefabs:Object.fromEntries(Object.entries(out).filter(([k])=>!['audit','services'].includes(k))),services,audit:{dead:out.audit.waiting_dead,buried:out.audit.buried,capacity:out.audit.burial_capacity,cremation:out.audit.cremation_capacity}}));

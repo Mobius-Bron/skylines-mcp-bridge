@@ -1,0 +1,24 @@
+import{queryGame as q}from'./bridge-client.mjs';import{surveyBuildings,surveyNetworks}from'./city-survey.mjs';import{readFile,writeFile}from'node:fs/promises';
+const civic=JSON.parse(await readFile('artifacts/verification/chengtai-civic-buildings-native-built.json','utf8')).facilities,walks=JSON.parse(await readFile('artifacts/verification/chengtai-walking-corridors-built.json','utf8'));
+if(!walks.all_have_at_least_two_native_anchors)throw new Error('Inspect native sidewalk links');
+const buildings=(await surveyBuildings()).data.items,net=(await surveyNetworks()).data.items,assets=JSON.parse(await readFile('artifacts/verification/loaded-building-assets.json','utf8')),info=new Map(assets.map(a=>[a.name,{w:a.width_cells,l:a.length_cells}]));
+const points=new Map();async function zones(b,d=0){const r=(await q('get_zone_cells',b)).data;if(r.truncated){if(d>5)throw new Error('Zone read too dense');const x=(b.min_x+b.max_x)/2,z=(b.min_z+b.max_z)/2;for(const[min_x,max_x,min_z,max_z]of[[b.min_x,x,b.min_z,z],[x,b.max_x,b.min_z,z],[b.min_x,x,z,b.max_z],[x,b.max_x,z,b.max_z]])await zones({min_x,max_x,min_z,max_z},d+1);}else for(const p of r.items)points.set([p.position.x.toFixed(2),p.position.z.toFixed(2)].join(':'),p);}
+await zones({min_x:80,max_x:720,min_z:-1400,max_z:-920});
+const rectContains=(r,p)=>p.x>=r.min_x&&p.x<=r.max_x&&p.z>=r.min_z&&p.z<=r.max_z;
+function footprint(p,b,margin){const r=b.angle*Math.PI/180,d=info.get(b.prefab);if(!d)return Math.hypot(p.x-b.position.x,p.z-b.position.z)<50;const dx=p.x-b.position.x,dz=p.z-b.position.z;return Math.abs(dx*Math.cos(r)+dz*Math.sin(r))<d.w*4+margin&&Math.abs(dx*Math.sin(r)-dz*Math.cos(r))<d.l*4+margin;}
+const objects=buildings.filter(b=>b.position.x>0&&b.position.x<850&&b.position.z>-1500&&b.position.z<-820&&!['Electricity Pole','Water Pipe Junction'].includes(b.prefab));
+const power=net.filter(s=>s.prefab==='Power Line'&&Math.max(s.start.x,s.end.x)>40&&Math.min(s.start.x,s.end.x)<760&&Math.max(s.start.z,s.end.z)>-1440&&Math.min(s.start.z,s.end.z)<-880);
+function distance(p,s){const dx=s.end.x-s.start.x,dz=s.end.z-s.start.z,t=Math.max(0,Math.min(1,((p.x-s.start.x)*dx+(p.z-s.start.z)*dz)/(dx*dx+dz*dz)));return Math.hypot(p.x-s.start.x-t*dx,p.z-s.start.z-t*dz);}
+const selected=[],rejected={already_zoned:0,outside_shape:0,public_or_scenery:0,walking_corridor:0,power_corridor:0};
+for(const c of points.values()){const p=c.position;if(c.zone!=='Unzoned'){rejected.already_zoned++;continue;}if(p.x<80||p.x>720||p.z<-1400||p.z>-920||(p.z>-1080&&p.x>400)){rejected.outside_shape++;continue;}
+if(objects.some(b=>/Boulder|Rock Formation|Stonehenge/.test(b.prefab)?Math.hypot(p.x-b.position.x,p.z-b.position.z)<60:footprint(p,b,12))){rejected.public_or_scenery++;continue;}
+if(walks.reserves.some(r=>rectContains(r,p))){rejected.walking_corridor++;continue;}if(power.some(s=>distance(p,s)<14)){rejected.power_corridor++;continue;}
+let zone='ResidentialHigh';if(p.x>560||(p.x>280&&p.x<400&&p.z<-1320))zone='Office';if(Math.hypot(p.x-480,p.z+1256)<84&&zone==='ResidentialHigh')zone='CommercialHigh';
+selected.push({x:Math.round(p.x*100)/100,z:Math.round(p.z*100)/100,zone,block_id:c.block_id});}
+const all=[...points.values()].filter(c=>c.zone==='Unzoned').map(c=>({x:c.position.x,z:c.position.z,key:[c.position.x.toFixed(2),c.position.z.toFixed(2)].join(':')})),allowed=new Map(selected.map(p=>[[p.x.toFixed(2),p.z.toFixed(2)].join(':'),p.zone]));
+const rows=new Map();for(const p of selected){const key=p.zone+':'+p.z.toFixed(2);if(!rows.has(key))rows.set(key,[]);rows.get(key).push(p);}
+const strips=[];for(const group of rows.values()){group.sort((a,b)=>a.x-b.x);let run=[];for(const p of group){if(run.length&&Math.abs(p.x-run.at(-1).x-8)>.15){strips.push(run);run=[];}run.push(p);}if(run.length)strips.push(run);}
+const rects=[];for(const strip of strips){const zone=strip[0].zone,b={min_x:strip[0].x-3.5,max_x:strip.at(-1).x+3.5,min_z:strip[0].z-3.5,max_z:strip[0].z+3.5};const unsafe=all.some(p=>rectContains(b,p)&&allowed.get(p.key)!==zone);if(unsafe){for(const p of strip)rects.push({zone,bounds:{min_x:p.x-3,max_x:p.x+3,min_z:p.z-3,max_z:p.z+3}});}else rects.push({zone,bounds:b});}
+const counts={};for(const p of selected)counts[p.zone]=(counts[p.zone]??0)+1;
+await writeFile('artifacts/verification/chengtai-private-zoning-plan.json',JSON.stringify({at:new Date().toISOString(),selected,rects,counts,rejected,public_facility_ids:Object.values(civic).map(b=>b.building_id),reserved_walks:walks.reserves,note:'Only native valid currently Unzoned cells in ten-block L-shaped district. Exclude public/scenery footprints+12m,24m walking corridors and14m power corridors. No occupied zone replacement, building demolition or forced growth.'},null,2));console.log(JSON.stringify({counts,rejected,rects:rects.length,total_cells:selected.length}));
+

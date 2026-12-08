@@ -1,0 +1,5 @@
+import{queryGame as q}from'./bridge-client.mjs';import{writeFile}from'node:fs/promises';
+const terrain=[];for(const[x,z]of[[960,-600],[960,-800],[1160,-600],[1160,-800],[1060,-500],[1060,-700]])terrain.push({x,z,...(await q('sample_terrain',{x,z})).data});
+const n=(await q('get_networks',{min_x:920,min_z:-880,max_x:1200,max_z:-380,limit:500})).data,b=(await q('get_buildings',{min_x:920,min_z:-880,max_x:1200,max_z:-410,limit:300})).data;
+const audit=(await q('get_live_city_audit')).data;const t=(await q('get_live_transport')).data.items.filter(x=>[74,189,247].includes(x.line_id));
+const out={at:new Date().toISOString(),terrain,n,b,audit,transport:t};await writeFile('artifacts/verification/culture-neighborhood-expansion-survey.json',JSON.stringify(out,null,2));console.log(JSON.stringify({terrain,networks:n.items.filter(x=>/Road|Highway|Power Line|Train/.test(x.prefab)),buildings:b.items,audit:{dead:audit.waiting_dead,jobs:audit.workplaces,unemployment:audit.unemployment_percent},transport:t}));

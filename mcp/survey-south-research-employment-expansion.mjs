@@ -1,0 +1,4 @@
+import{queryGame as q}from'./bridge-client.mjs';import{writeFile}from'node:fs/promises';
+const a=(await q('get_live_city_audit')).data,n=(await q('get_network_nodes',{min_x:2240,min_z:-401,max_x:2781,max_z:-399,filter:'Road',limit:200})).data.items;
+const nets=(await q('get_networks',{min_x:2280,min_z:-960,max_x:2880,max_z:-400,limit:1000})).data.items;
+const out={at:new Date().toISOString(),education:a.education_employment_native,nodes:n,networks:nets};await writeFile('artifacts/verification/south-research-expansion-corridors.json',JSON.stringify(out,null,2));console.log(JSON.stringify({education:a.education_employment_native,nodes:n.map(n=>({id:n.node_id,p:n.position})),corridors:nets.filter(s=>/Highway|Train.*Track/.test(s.prefab)).map(s=>({id:s.segment_id,prefab:s.prefab,a:s.start,b:s.end}))}));

@@ -1,0 +1,13 @@
+import { Workflow } from './workflow.mjs';
+import { queryGame } from './bridge-client.mjs';
+const city = (await queryGame('get_city_summary')).data;
+if (!city.paused || city.money_display < 12000) throw new Error('Keep an adequate construction reserve');
+const flow = await Workflow.open('west-riverbank-neighborhood');
+await flow.network('road_south', { prefab: 'Basic Road', start_x: 0, start_z: 500, end_x: -240, end_z: 500 });
+await flow.network('road_west', { prefab: 'Basic Road', start_x: -240, start_z: 500, end_x: -240, end_z: 700 });
+await flow.network('road_north', { prefab: 'Basic Road', start_x: -240, start_z: 700, end_x: 0, end_z: 700 });
+await flow.network('pipe_south', { prefab: 'Water Pipe', start_x: 0, start_z: 500, end_x: -240, end_z: 500 });
+await flow.network('pipe_west', { prefab: 'Water Pipe', start_x: -240, start_z: 500, end_x: -240, end_z: 700 });
+await flow.network('pipe_north', { prefab: 'Water Pipe', start_x: -240, start_z: 700, end_x: 0, end_z: 700 });
+await flow.network('power', { prefab: 'Power Line', start_x: 100, start_z: 428, end_x: -200, end_z: 480 });
+await flow.finish();

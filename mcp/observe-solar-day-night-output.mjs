@@ -1,0 +1,6 @@
+import{queryGame as q}from'./bridge-client.mjs';import{writeFile}from'node:fs/promises';
+const r={started_at:new Date().toISOString(),building_id:28402,samples:[]},deadline=Date.now()+900000;
+while(Date.now()<deadline){const s=(await q('get_live_facility_status',{building_id:28402})).data,c=(await q('get_city_summary')).data,e=(await q('get_economy')).data.services.find(x=>x.service==='Electricity');
+const power=Number(/功率输出：\s*([\d.]+)/.exec(s.status)?.[1]),sun=Number(/阳光强度:\s*([\d.]+)/.exec(s.status)?.[1]);const a={at:new Date().toISOString(),game_time:c.game_time,paused:c.paused,power_mw:Number.isFinite(power)?power:null,sun_percent:Number.isFinite(sun)?sun:null,problems:s.problems,budget:e};r.samples.push(a);await writeFile('artifacts/verification/solar-day-night-output.json',JSON.stringify(r,null,2));console.log(JSON.stringify(a));
+if(r.samples.length>=6&&r.samples.some(x=>x.sun_percent===0)&&r.samples.some(x=>x.sun_percent===100))break;await new Promise(x=>setTimeout(x,30000));}
+r.finished_at=new Date().toISOString();r.observed_both_day_and_no_sun=r.samples.some(x=>x.sun_percent===0)&&r.samples.some(x=>x.sun_percent===100);await writeFile('artifacts/verification/solar-day-night-output.json',JSON.stringify(r,null,2));console.log(JSON.stringify({observed_both_day_and_no_sun:r.observed_both_day_and_no_sun,samples:r.samples.length}));

@@ -1,0 +1,8 @@
+import{queryGame as q}from'./bridge-client.mjs';import{Workflow}from'./workflow.mjs';import{writeFile}from'node:fs/promises';
+let cap;for(let i=0;i<20;i++){try{cap=await q('get_live_capabilities');if(cap.meta.bridge_version==='0.9.0-live')break;}catch{}await new Promise(r=>setTimeout(r,500));}if(cap?.meta.bridge_version!=='0.9.0-live'||cap.data.process_id!==62352||cap.meta.session_id!=='a6d9594026874365b938709e363d9e23')throw new Error('Unexpected live companion/session');
+const f=await Workflow.open('live009-native-editing-validation');await f.mutate('arm_guard','set_live_milestone_guard',{enabled:true,resume_speed:3});
+const paths=[];for(const line_id of[48,62,74,134,140,174])paths.push((await q('get_live_line_paths',{line_id})).data);
+if(paths.some(x=>!x.all_paths_ready))throw new Error('Existing metro path not ready');
+await f.mutate('metro_budget_test','set_live_line_budget',{line_id:140,budget:125});await f.mutate('metro_budget_restore','set_live_line_budget',{line_id:140,budget:100});
+let rejection;try{await f.mutate('reject_uncovered_replacement','preview_live_line_removal',{line_id:140,replacement_line_id:62});throw new Error('Unsafe replacement was unexpectedly accepted');}catch(e){if(!e.message.includes('REPLACEMENT_DOES_NOT_COVER'))throw e;rejection=e.message;}
+await writeFile('artifacts/verification/live009-control-validation.json',JSON.stringify({at:new Date().toISOString(),capabilities:cap,paths,rejection,guard:(await q('get_live_milestone_state')).data},null,2));await f.finish();console.log(JSON.stringify({version:cap.meta.bridge_version,tools:cap.data.tools.length,paths_ready:paths.length,uncovered_replacement_rejected:true}));

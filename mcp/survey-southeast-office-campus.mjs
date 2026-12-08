@@ -1,0 +1,5 @@
+import{queryGame as q}from'./bridge-client.mjs';import{surveyBuildings}from'./city-survey.mjs';import{writeFile}from'node:fs/promises';
+const bounds={min_x:1980,min_z:-2860,max_x:2620,max_z:-1760},b=(await q('get_buildings',{...bounds,limit:500})).data,n=(await q('get_networks',{...bounds,limit:1000})).data,samples=[];
+for(const x of[2040,2240,2440])for(const z of[-1944,-2000,-2400,-2800])samples.push({x,z,...(await q('sample_terrain',{x,z})).data});
+const all=(await surveyBuildings()).data.items;const out={at:new Date().toISOString(),b,n,samples,outlets:all.filter(b=>b.prefab==='Water Outlet')};
+await writeFile('artifacts/verification/southeast-office-campus-survey.json',JSON.stringify(out,null,2));console.log(JSON.stringify({samples,buildings:b.items.map(b=>({id:b.building_id,prefab:b.prefab,position:b.position})),networks:n.items.filter(s=>!/Water Pipe|Metro Line|Bus Line/.test(s.prefab)).map(s=>({id:s.segment_id,p:s.prefab,a:s.start,b:s.end})),outlets:out.outlets.map(b=>({id:b.building_id,position:b.position,flags:b.flags,problems:b.problems}))}));

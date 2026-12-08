@@ -1,0 +1,12 @@
+import { queryGame } from './bridge-client.mjs';
+import { writeFile } from 'node:fs/promises';
+const survey = (await queryGame('get_buildings',{min_x:-800,min_z:-940,max_x:-80,max_z:-200,limit:500})).data;
+if(survey.truncated)throw new Error('Survey truncated');
+const civicNames=new Set(['highschool_EU','Elementary_School_EU','medicalclinicEU','police_station_EU','firehouse_EU','Wind Turbine','Water Tower']);
+const homes=survey.items.filter(item=>/^L\d/.test(item.prefab)&&!/Shop/.test(item.prefab));
+const civic=survey.items.filter(item=>civicNames.has(item.prefab));
+const utilities=[];
+for(const [x,z]of[[-360,-440],[-452,-380],[-364,-524],[-432,-524],[-288,-524],[-456,-620],[-264,-620]])utilities.push({x,z,...(await queryGame('sample_utilities',{x,z})).data});
+const report={at:new Date().toISOString(),homes:homes.length,completed_homes:homes.filter(item=>item.flags.includes('Completed')).length,civic,utilities};
+await writeFile(new URL('../artifacts/verification/opposite-bank-'+Date.now()+'.json',import.meta.url),JSON.stringify(report,null,2));
+console.log(JSON.stringify(report,null,2));

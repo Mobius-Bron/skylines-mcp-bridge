@@ -1,0 +1,10 @@
+import{Workflow}from'./workflow.mjs';import{queryGame}from'./bridge-client.mjs';
+const flow=await Workflow.open('second-sewage-outlet-normal-supply');
+const built=await flow.building('outlet',{prefab:'Water Outlet',x:-100,z:360,angle:270},{live:true,budget:250000});
+const id=built.details.building_id;
+const building=(await queryGame('get_buildings',{min_x:-150,min_z:320,max_x:-50,max_z:400,limit:50})).data.items.find(x=>x.building_id===id);
+const connector=building?.network_nodes.find(n=>n.prefab==='Water Pipe');if(!connector)throw new Error('Actual outlet pipe connector missing');
+await flow.network('pipe',{prefab:'Water Pipe',start_x:0,start_z:500,end_x:connector.position.x,end_z:connector.position.z,end_node:connector.node_id},{live:true});
+await flow.network('power_north',{prefab:'Power Line',start_x:30,start_z:300,end_x:30,end_z:360},{live:true});
+await flow.network('power_terminal',{prefab:'Power Line',start_x:30,start_z:360,end_x:-50,end_z:360},{live:true});
+await flow.finish();

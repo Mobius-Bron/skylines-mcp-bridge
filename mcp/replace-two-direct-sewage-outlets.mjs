@@ -1,0 +1,9 @@
+import{Workflow}from'./workflow.mjs';import{queryGame as q}from'./bridge-client.mjs';import{readFile,writeFile}from'node:fs/promises';
+const f=await Workflow.open('treatment-pair-replaces-two-direct-sewage-outlets');
+const before=(await q('get_city_services')).data;
+for(const id of[41413,12717]){const s=(await q('get_live_facility_status',{building_id:id})).data;if(!s.flags.includes('Active')||s.problems!=='None')throw new Error('Treatment plant must be active and supplied');}
+if(before.sewage_capacity-285600<before.sewage_accumulation*1.2)throw new Error('Conservative sewage reserve required');
+for(const id of[38391,40072]){const s=(await q('get_live_facility_status',{building_id:id})).data;if(s.prefab!=='Water Outlet'||!s.flags.includes('Active'))throw new Error('Expected original active direct outlet');await f.mutate('standby_'+id,'set_live_facility_enabled',{building_id:id,enabled:false});}
+const feeds=JSON.parse(await readFile('artifacts/critical-power-feeds.json','utf8'));if(feeds.session_id!==f.record.session_id)throw new Error('Foreign city registry');
+for(const p of[{id:41413,prefab:'Water Treatment Plant',x:98.8596,z:220.2766,end_x:132.7536,end_z:257.0352},{id:12717,prefab:'Water Treatment Plant',x:-84.03909,z:-207.941,end_x:-106.2279,end_z:-252.7479}]){feeds.feeds=feeds.feeds.filter(x=>x.id!==p.id);feeds.feeds.push(p);}feeds.updated_at=new Date().toISOString();await writeFile('artifacts/critical-power-feeds.json',JSON.stringify(feeds,null,2));
+const samples=[];for(let i=0;i<5;i++){await new Promise(r=>setTimeout(r,2000));samples.push({at:new Date().toISOString(),...(await q('get_city_services')).data});}f.record.before=before;f.record.after=samples;f.record.note='Normal standby of two untreated outlets after both treatment plants active. Retains three untreated outlets for capacity; not zero river pollution.';await f.finish();console.log(JSON.stringify({before,after:samples.at(-1),standby_outlets:[38391,40072]}));

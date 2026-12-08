@@ -1,0 +1,5 @@
+import{queryGame as q}from'./bridge-client.mjs';import{Workflow}from'./workflow.mjs';import{surveyBuildings}from'./city-survey.mjs';import{writeFile}from'node:fs/promises';
+const f=await Workflow.open('south-ridge-service-outage-immediate-review');await f.mutate('pause_for_local_outage','set_simulation',{paused:true,speed:3});
+const b=(await surveyBuildings()).data.items,counts={},bad=b.filter(x=>x.problems!=='None');for(const x of bad)for(const p of x.problems.split(', '))counts[p]=(counts[p]??0)+1;
+const facilities=[];for(const id of[14659,1786,20417,14182,13297,5757,26532,29218]){const s=(await q('get_live_facility_status',{building_id:id})).data;facilities.push({id,flags:s.flags,problems:s.problems,status:s.status});}
+await writeFile('artifacts/verification/south-ridge-local-outage-baseline.json',JSON.stringify({at:new Date().toISOString(),counts,facilities,bad,city:(await q('get_city_summary')).data},null,2));console.log(JSON.stringify({counts,facilities,problem_sample:bad.filter(x=>/Electricity|WaterNotConnected|StructureDamaged/.test(x.problems)).slice(0,15).map(x=>({id:x.building_id,p:x.position,prefab:x.prefab,problems:x.problems}))}));

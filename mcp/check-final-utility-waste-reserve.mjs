@@ -1,0 +1,4 @@
+import{queryGame as q}from'./bridge-client.mjs';import{readFile,writeFile}from'node:fs/promises';
+const r=JSON.parse(await readFile('artifacts/workflows/south-ridge-potable-water-and-fifth-outfall-reserve.json','utf8'));const ids=['tower10','tower11','outfall5'].map(k=>r.steps[k+'_apply'].operation.result.details.building_id);const out=[];
+for(const building_id of[...ids,48655,44123,46661]){const s=(await q('get_live_facility_status',{building_id})).data;out.push({id:building_id,flags:s.flags,problems:s.problems,status:s.status,vehicles:s.own_vehicle_count});}
+const services=(await q('get_city_services')).data;await writeFile('artifacts/verification/final-utility-waste-reserve-current.json',JSON.stringify({at:new Date().toISOString(),facilities:out,services},null,2));console.log(JSON.stringify({facilities:out,services}));

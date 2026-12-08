@@ -1,0 +1,5 @@
+import{queryGame as q}from'./bridge-client.mjs';import{surveyBuildings,surveyNetworks}from'./city-survey.mjs';import{writeFile}from'node:fs/promises';
+const points=[];for(let z=-2800;z<=880;z+=160)for(let x=-2800;x<=2800;x+=160)points.push({x,z});const terrain=new Array(points.length);let next=0;
+await Promise.all(Array.from({length:2},async()=>{while(next<points.length){const i=next++,p=points[i];let value;for(let retry=0;retry<3;retry++){try{value=(await q('sample_terrain',p)).data;break;}catch(e){if(e.code!=='GAME_UNAVAILABLE'||retry===2)throw e;await new Promise(r=>setTimeout(r,200*(retry+1)));}}terrain[i]={...p,...value};}}));
+const result={at:new Date().toISOString(),sample_spacing:160,city:(await q('get_city_summary')).data,audit:(await q('get_live_city_audit')).data,buildings:(await surveyBuildings()).data.items,networks:(await surveyNetworks()).data.items,terrain};
+await writeFile('artifacts/verification/city-planning-surface-current.json',JSON.stringify(result,null,2));console.log(JSON.stringify({samples:terrain.length,buildings:result.buildings.length,segments:result.networks.length,population:result.city.population}));

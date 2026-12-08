@@ -1,0 +1,1201 @@
+{
+  "at": "2026-12-08T09:26:16.589Z",
+  "city": {
+    "achievement_disabled": "False",
+    "city_name": "澄湾",
+    "commercial_demand": 12,
+    "forced_paused": false,
+    "game_time": "2084-03-10T23:49:52.7602139",
+    "map_name": "Grand River",
+    "milestone": "Milestone13",
+    "money_display": 3957713.79,
+    "money_raw": "395771379",
+    "money_unit": "raw=1/100 display currency",
+    "paused": false,
+    "population": 60394,
+    "residential_demand": 0,
+    "simulation_frame": 21506241,
+    "speed": 3,
+    "user_paused": false,
+    "workplace_demand": 0
+  },
+  "audit": {
+    "age_counts": [
+      2806,
+      7200,
+      15068,
+      20843,
+      14477
+    ],
+    "average_lifespan_years": 76,
+    "burial_capacity": 15000,
+    "buried": 11887,
+    "commercial_native": {
+      "m_finalAbandonedCount": 16,
+      "m_finalAliveCount": 3304,
+      "m_finalBuildingArea": 3737,
+      "m_finalBuildingCount": 415,
+      "m_finalBurnedCount": 0,
+      "m_finalCollapsedCount": 0,
+      "m_finalCrimeRate": 4,
+      "m_finalEmptyCount": 88,
+      "m_finalHappiness": 68,
+      "m_finalHealth": 78,
+      "m_finalHomeOrWorkCount": 3395,
+      "m_finalLevel": 71,
+      "m_finalLevel1": 9,
+      "m_finalLevel2": 41,
+      "m_finalLevel3": 50,
+      "m_finalLevel4": 0,
+      "m_finalLevel5": 0
+    },
+    "cremation_capacity": 1575,
+    "crime_percent": 5,
+    "criminals": 261,
+    "education_employment_native": [
+      {
+        "m_finalCount": 6427,
+        "m_finalEligibleWorkers": 1592,
+        "m_finalHomeless": 0,
+        "m_finalUnemployed": 186
+      },
+      {
+        "m_finalCount": 9768,
+        "m_finalEligibleWorkers": 1071,
+        "m_finalHomeless": 0,
+        "m_finalUnemployed": 53
+      },
+      {
+        "m_finalCount": 12794,
+        "m_finalEligibleWorkers": 8543,
+        "m_finalHomeless": 0,
+        "m_finalUnemployed": 241
+      },
+      {
+        "m_finalCount": 31405,
+        "m_finalEligibleWorkers": 21990,
+        "m_finalHomeless": 0,
+        "m_finalUnemployed": 6111
+      }
+    ],
+    "effective_commercial_demand": 8,
+    "effective_residential_demand": -2,
+    "effective_workplace_demand": 2,
+    "exports_native": 1572,
+    "garbage_effective_processing_per_week": 799680,
+    "garbage_generation_per_week": 612032,
+    "garbage_potential_processing_per_week_when_stocked": 799680,
+    "ground_native": {
+      "m_finalLandvalue": 29,
+      "m_finalPollution": 13
+    },
+    "happiness_percent": 81,
+    "imports_native": 382,
+    "industrial_native": {
+      "m_finalAbandonedCount": 1,
+      "m_finalAliveCount": 4319,
+      "m_finalBuildingArea": 4848,
+      "m_finalBuildingCount": 485,
+      "m_finalBurnedCount": 0,
+      "m_finalCollapsedCount": 0,
+      "m_finalCrimeRate": 3,
+      "m_finalEmptyCount": 51,
+      "m_finalHappiness": 96,
+      "m_finalHealth": 78,
+      "m_finalHomeOrWorkCount": 4372,
+      "m_finalLevel": 28,
+      "m_finalLevel1": 48,
+      "m_finalLevel2": 48,
+      "m_finalLevel3": 4,
+      "m_finalLevel4": 0,
+      "m_finalLevel5": 0
+    },
+    "jail_capacity": 560,
+    "land_value_native": 29,
+    "native_units_note": "Fields suffixed native retain native units; counts and sums must not be interpreted as percentages without their denominators.",
+    "office_native": {
+      "m_finalAbandonedCount": 34,
+      "m_finalAliveCount": 12815,
+      "m_finalBuildingArea": 17545,
+      "m_finalBuildingCount": 1760,
+      "m_finalBurnedCount": 0,
+      "m_finalCollapsedCount": 0,
+      "m_finalCrimeRate": 4,
+      "m_finalEmptyCount": 353,
+      "m_finalHappiness": 77,
+      "m_finalHealth": 78,
+      "m_finalHomeOrWorkCount": 13172,
+      "m_finalLevel": 32,
+      "m_finalLevel1": 37,
+      "m_finalLevel2": 63,
+      "m_finalLevel3": 0,
+      "m_finalLevel4": 0,
+      "m_finalLevel5": 0
+    },
+    "player_native": {
+      "m_finalAbandonedCount": 0,
+      "m_finalAliveCount": 7412,
+      "m_finalBuildingArea": 10952,
+      "m_finalBuildingCount": 233,
+      "m_finalBurnedCount": 0,
+      "m_finalCollapsedCount": 0,
+      "m_finalCrimeRate": 7,
+      "m_finalEmptyCount": 916,
+      "m_finalHappiness": 0,
+      "m_finalHealth": 0,
+      "m_finalHomeOrWorkCount": 8410,
+      "m_finalLevel": 0,
+      "m_finalLevel1": 100,
+      "m_finalLevel2": 0,
+      "m_finalLevel3": 0,
+      "m_finalLevel4": 0,
+      "m_finalLevel5": 0
+    },
+    "population_native": {
+      "m_finalCount": 60394
+    },
+    "primary_students": 2531,
+    "production_native": {
+      "m_finalCemeteryCount": 20,
+      "m_finalCremateCapacity": 1575,
+      "m_finalCriminalAmount": 261,
+      "m_finalCriminalCapacity": 560,
+      "m_finalCriminalExtra": 0,
+      "m_finalDeadAmount": 11887,
+      "m_finalDeadCapacity": 15000,
+      "m_finalDeathCareProductivity": 2125,
+      "m_finalEducation1Capacity": 7194,
+      "m_finalEducation2Capacity": 10900,
+      "m_finalEducation3Capacity": 4905,
+      "m_finalElectricityCapacity": 110990,
+      "m_finalFarmingIndustryArea": 0,
+      "m_finalFarmingIndustryCount": 0,
+      "m_finalFarmingIndustryProductivity": 0,
+      "m_finalForestryIndustryArea": 0,
+      "m_finalForestryIndustryCount": 0,
+      "m_finalForestryIndustryProductivity": 0,
+      "m_finalGarbageAmount": 16000000,
+      "m_finalGarbageCapacity": 32000000,
+      "m_finalGenericIndustryArea": 4049,
+      "m_finalGenericIndustryCount": 484,
+      "m_finalGenericIndustryProductivity": 6228,
+      "m_finalHealCapacity": 2200,
+      "m_finalHealthCareProductivity": 10,
+      "m_finalHeatingCapacity": 0,
+      "m_finalHospitalCount": 18,
+      "m_finalIncinerationCapacity": 49980,
+      "m_finalLibraryCapacity": 872,
+      "m_finalOilIndustryArea": 0,
+      "m_finalOilIndustryCount": 0,
+      "m_finalOilIndustryProductivity": 0,
+      "m_finalOreIndustryArea": 0,
+      "m_finalOreIndustryCount": 0,
+      "m_finalOreIndustryProductivity": 0,
+      "m_finalPollutingElectricity": 8345,
+      "m_finalRenewableElectricity": 62645,
+      "m_finalSewageCapacity": 71400,
+      "m_finalShelterCitizenCapacity": 0,
+      "m_finalShelterCitizenNumber": 0,
+      "m_finalSnowAmount": 0,
+      "m_finalSnowCapacity": 0,
+      "m_finalSnowCover": 0,
+      "m_finalTaxiCapacity": 0,
+      "m_finalWaterCapacity": 66930,
+      "m_finalWaterStorageAmount": 0,
+      "m_finalWaterStorageCapacity": 0
+    },
+    "residential_native": {
+      "m_finalAbandonedCount": 323,
+      "m_finalAliveCount": 15557,
+      "m_finalBuildingArea": 22047,
+      "m_finalBuildingCount": 2063,
+      "m_finalBurnedCount": 0,
+      "m_finalCollapsedCount": 0,
+      "m_finalCrimeRate": 6,
+      "m_finalEmptyCount": 488,
+      "m_finalHappiness": 83,
+      "m_finalHealth": 79,
+      "m_finalHomeOrWorkCount": 16106,
+      "m_finalLevel": 127,
+      "m_finalLevel1": 3,
+      "m_finalLevel2": 4,
+      "m_finalLevel3": 36,
+      "m_finalLevel4": 50,
+      "m_finalLevel5": 7
+    },
+    "secondary_students": 7129,
+    "traffic_flow_percent": 73,
+    "unemployment_percent": 18,
+    "university_eligible": 11253,
+    "university_students": 2716,
+    "waiting_dead": 641,
+    "workers": 27850,
+    "workplaces": 29349
+  },
+  "services": {
+    "dead": 641,
+    "electricity_capacity": 1775840,
+    "electricity_consumption": 726464,
+    "garbage_amount": 16000000,
+    "garbage_capacity": 32000000,
+    "ground_pollution": 5,
+    "healthcare_capacity": 2200,
+    "school_primary_capacity": 7194,
+    "school_secondary_capacity": 10900,
+    "sewage_accumulation": 806016,
+    "sewage_capacity": 1142400,
+    "sick": 20,
+    "units": "raw game statistical units; compare capacities with corresponding usage",
+    "university_capacity": 4905,
+    "water_capacity": 1070880,
+    "water_consumption": 807536,
+    "water_pollution": 0
+  },
+  "education": {
+    "education_counts": [
+      6427,
+      9768,
+      12794,
+      31405
+    ],
+    "primary_capacity": 7194,
+    "primary_eligible": 2582,
+    "secondary_capacity": 10900,
+    "secondary_eligible": 6970,
+    "university_capacity": 4905
+  },
+  "live": {
+    "data": {
+      "city_loaded": true,
+      "forwarded_primary_writes": [
+        "new_city",
+        "load_city",
+        "return_to_menu",
+        "set_simulation",
+        "set_camera",
+        "save_city",
+        "set_achievement_compatibility",
+        "capture_view",
+        "paint_zones",
+        "preview_network",
+        "preview_building",
+        "apply_construction",
+        "set_tax_rate",
+        "set_service_budget",
+        "rename_road",
+        "dismiss_milestone",
+        "set_info_view"
+      ],
+      "journal": {
+        "active_write": false,
+        "limit": 32768,
+        "queued": 0,
+        "retained_operations": 2202,
+        "retained_requests": 2202
+      },
+      "primary_preserved_requests": 1024,
+      "primary_untouched": true,
+      "process_id": 62352,
+      "tools": [
+        "preview_live_metro_platforms",
+        "move_live_metro_stop_to_platform",
+        "get_live_line_routes",
+        "get_live_road_priority",
+        "set_live_road_priority",
+        "preview_live_green_redevelopment",
+        "apply_live_green_redevelopment",
+        "get_live_transit_loads",
+        "get_live_pedestrian_connections",
+        "get_live_pedestrian_activity",
+        "rezone_live_vacant_cells",
+        "get_live_capabilities",
+        "get_live_operation",
+        "get_live_prefab",
+        "preview_live_building",
+        "preview_live_network",
+        "apply_live_construction",
+        "get_live_city_metrics",
+        "get_live_roads",
+        "get_live_districts",
+        "create_live_district",
+        "get_live_policies",
+        "set_live_policy",
+        "get_live_tiles",
+        "purchase_live_tile",
+        "get_live_loans",
+        "take_live_loan",
+        "get_live_transport",
+        "create_live_bus_line",
+        "add_live_bus_stop",
+        "finish_live_bus_line",
+        "get_live_city_audit",
+        "get_live_net_prefab",
+        "preview_live_road_upgrade",
+        "get_live_removal_quote",
+        "remove_live_network",
+        "move_live_bus_stop",
+        "set_live_line_budget",
+        "preview_live_building_removal",
+        "remove_live_building",
+        "create_live_metro_line",
+        "add_live_metro_stop",
+        "finish_live_metro_line",
+        "get_live_progression_conditions",
+        "move_live_metro_stop",
+        "get_live_facility_status",
+        "get_live_milestone_state",
+        "set_live_milestone_guard",
+        "show_live_milestone_panel",
+        "dismiss_live_milestone",
+        "get_live_building_diagnostics",
+        "set_live_landfill_emptying",
+        "set_live_facility_enabled",
+        "set_live_cemetery_emptying",
+        "get_live_line_paths",
+        "insert_live_metro_stop",
+        "remove_live_metro_stop",
+        "rename_live_line",
+        "preview_live_line_removal",
+        "remove_live_line"
+      ]
+    },
+    "meta": {
+      "bridge_version": "0.17.0-live",
+      "queried_at_utc": "2026-12-08T09:26:16.0727430Z",
+      "session_id": "a6d9594026874365b938709e363d9e23"
+    },
+    "ok": true
+  },
+  "achievements": {
+    "achieved": 22,
+    "items": [
+      {
+        "achieved": true,
+        "description": "创建您的第一座城市。",
+        "id": "Pioneer",
+        "name": "先锋"
+      },
+      {
+        "achieved": false,
+        "description": "首次使用资产编辑工具来编辑资产。",
+        "id": "Decorator",
+        "name": "自己动手"
+      },
+      {
+        "achieved": false,
+        "description": "创建地图。",
+        "id": "Terraformer",
+        "name": "地形改造"
+      },
+      {
+        "achieved": true,
+        "description": "查看所有信息面板。",
+        "id": "WellInformed",
+        "name": "消息灵通"
+      },
+      {
+        "achieved": true,
+        "description": "使用区域工具绘制 3 个区域。",
+        "id": "CityPlanner",
+        "name": "城市规划师"
+      },
+      {
+        "achieved": true,
+        "description": "于您创建的区域施行政策。",
+        "id": "Lawmaker",
+        "name": "立法者"
+      },
+      {
+        "achieved": true,
+        "description": "解锁所有城市服务。",
+        "id": "PowerAtYourFingertips",
+        "name": "指尖之力"
+      },
+      {
+        "achieved": false,
+        "description": "解锁伟大工程。",
+        "id": "HeavenlyCity",
+        "name": "天堂之城"
+      },
+      {
+        "achieved": false,
+        "description": "建造医疗中心伟大工程。",
+        "id": "Medic",
+        "name": "医生！"
+      },
+      {
+        "achieved": false,
+        "description": "建设强子对撞机伟大工程。",
+        "id": "AHugeHadron",
+        "name": "发达的科技！"
+      },
+      {
+        "achieved": false,
+        "description": "建设轨道电梯伟大工程。",
+        "id": "BeamMeUp",
+        "name": "量子传送"
+      },
+      {
+        "achieved": false,
+        "description": "建设伊甸园计划伟大工程。",
+        "id": "NewEden",
+        "name": "新伊甸园"
+      },
+      {
+        "achieved": false,
+        "description": "建设核聚变发电厂伟大工程。",
+        "id": "ShortFuse",
+        "name": "急性子"
+      },
+      {
+        "achieved": false,
+        "description": "解锁游戏内所有建筑。",
+        "id": "IWantItAll",
+        "name": "我全都要"
+      },
+      {
+        "achieved": false,
+        "description": "您的城市拥有 10 万人口。",
+        "id": "Metropolis",
+        "name": "大都会"
+      },
+      {
+        "achieved": false,
+        "description": "拥有超过 10 个政策各不相同的区域。",
+        "id": "Distroy",
+        "name": "法治之区"
+      },
+      {
+        "achieved": true,
+        "description": "拥有 20 条运输线。",
+        "id": "CityInMotion",
+        "name": "都市运输"
+      },
+      {
+        "achieved": false,
+        "description": "拥有 50 条运输线。",
+        "id": "CityInMotion2",
+        "name": "都市运输 2"
+      },
+      {
+        "achieved": true,
+        "description": "使一个市民的教育程度从 0 到 3。",
+        "id": "ClimbingTheSocialLadder",
+        "name": "攀登上社交阶梯"
+      },
+      {
+        "achieved": false,
+        "description": "拥有 15% 幸福度。",
+        "id": "UnpopularMayor",
+        "name": "不受待见的市长"
+      },
+      {
+        "achieved": true,
+        "description": "每周赚取 15,000。",
+        "id": "RollingInDough",
+        "name": "在钱堆里打滚"
+      },
+      {
+        "achieved": true,
+        "description": "连续单击警察设施 100 次。",
+        "id": "FreneticPlayer",
+        "name": "狂热玩家"
+      },
+      {
+        "achieved": false,
+        "description": "5 年内保持着 95% 以上的城市幸福度。",
+        "id": "HappyTown",
+        "name": "幸福小镇"
+      },
+      {
+        "achieved": false,
+        "description": "使城市熬过 2 年内持续 40% 以上的犯罪率。",
+        "id": "ToughCity",
+        "name": "混乱之城"
+      },
+      {
+        "achieved": true,
+        "description": "拥有 5 个消防局。",
+        "id": "FireWatch",
+        "name": "预防火警"
+      },
+      {
+        "achieved": true,
+        "description": "拥有 5 个警察总部。",
+        "id": "TheSafestTown",
+        "name": "预防犯罪"
+      },
+      {
+        "achieved": true,
+        "description": "装满 5 个填埋场。",
+        "id": "ProfessionalDumper",
+        "name": "专业清洁工"
+      },
+      {
+        "achieved": false,
+        "description": "在超过 1 万居民的城市中，无水源污染或地面污染。",
+        "id": "EarthlovingCity",
+        "name": "环保城"
+      },
+      {
+        "achieved": false,
+        "description": "在超过 1 万居民的城市中，拥有超过 70% 受高等教育的居民。",
+        "id": "HigherEducation",
+        "name": "高等教育"
+      },
+      {
+        "achieved": false,
+        "description": "拥有一片尺寸为 9 个区块的区域。",
+        "id": "SIMulatedCity",
+        "name": "真·大都市"
+      },
+      {
+        "achieved": true,
+        "description": "连续 4 年保持犯罪率低于 10%。",
+        "id": "SafeCity",
+        "name": "安全都市"
+      },
+      {
+        "achieved": true,
+        "description": "在一年内保证工业税率比居民税率高至少 5%。",
+        "id": "PowerToThePeople",
+        "name": "收税为民"
+      },
+      {
+        "achieved": true,
+        "description": "一年内居民税率比工业税率高 5% 以上。",
+        "id": "MakeThemPay",
+        "name": "以牙还牙"
+      },
+      {
+        "achieved": false,
+        "description": "城市拥有 1000 格休闲娱乐区。",
+        "id": "LeisureSuites",
+        "name": "休闲都市"
+      },
+      {
+        "achieved": false,
+        "description": "城市拥有 1000 格旅游观光区。",
+        "id": "PlayingWithTheBoys",
+        "name": "大玩特玩"
+      },
+      {
+        "achieved": false,
+        "description": "城市拥有 15 所监狱。",
+        "id": "PrisonBreak",
+        "name": "越狱"
+      },
+      {
+        "achieved": false,
+        "description": "在游戏中度过 1001 个夜晚。",
+        "id": "1001Nights",
+        "name": "1001 夜"
+      },
+      {
+        "achieved": true,
+        "description": "更换小啾啾的外观。",
+        "id": "DoesMyBumLookBigInThis",
+        "name": "我看起来怎样？"
+      },
+      {
+        "achieved": true,
+        "description": "体验雨天。",
+        "id": "SingingInThe",
+        "name": "高歌之地"
+      },
+      {
+        "achieved": true,
+        "description": "体验雾天。",
+        "id": "FoggyWeather",
+        "name": "大雾天"
+      },
+      {
+        "achieved": false,
+        "description": "在地图编辑工具中创建冬季主题地图。",
+        "id": "Brrr",
+        "name": "颤栗吧！"
+      },
+      {
+        "achieved": false,
+        "description": "体验雪天。",
+        "id": "GetYourSnowshoesReady",
+        "name": "备好你的雪地靴！"
+      },
+      {
+        "achieved": false,
+        "description": "拥有 1 条电车线路。",
+        "id": "HeresATram",
+        "name": "这儿有电车"
+      },
+      {
+        "achieved": false,
+        "description": "拥有 10 条电车线路。",
+        "id": "ILoveTrams",
+        "name": "我爱电车！"
+      },
+      {
+        "achieved": false,
+        "description": "拥有 1 个桑拿房。",
+        "id": "AreTheyNakedInThere",
+        "name": "谁在那里玩果体？"
+      },
+      {
+        "achieved": false,
+        "description": "将小啾啾变更为冬季外观。",
+        "id": "ItsWintertime",
+        "name": "冬天来噜！"
+      },
+      {
+        "achieved": false,
+        "description": "用道路养护服务修缮 100 千米的道路。",
+        "id": "Speedup",
+        "name": "速度加快！"
+      },
+      {
+        "achieved": false,
+        "description": "让铲雪车收集 2000000 单位的雪。",
+        "id": "ThePlowmaster",
+        "name": "铲雪大师"
+      },
+      {
+        "achieved": false,
+        "description": "建造 1 个护岸。",
+        "id": "QuayKing",
+        "name": "护岸之王"
+      },
+      {
+        "achieved": false,
+        "description": "修建 1 条人工河",
+        "id": "WithCanalsYouCan",
+        "name": "人工河之恩赐！"
+      },
+      {
+        "achieved": false,
+        "description": "体验一次海啸。",
+        "id": "WeNeedSnorkels",
+        "name": "我们需要通气管！"
+      },
+      {
+        "achieved": false,
+        "description": "经历一次地震。",
+        "id": "ShakeItUp",
+        "name": "跟我摇摆！"
+      },
+      {
+        "achieved": false,
+        "description": "经历一次陨石撞击。",
+        "id": "ItsHeadingRightForUs",
+        "name": "撞过来了！"
+      },
+      {
+        "achieved": false,
+        "description": "经历一次地陷。",
+        "id": "DropTheBase",
+        "name": "落地狗"
+      },
+      {
+        "achieved": false,
+        "description": "经历一次森林大火。",
+        "id": "RunBambi",
+        "name": "斑比快跑！"
+      },
+      {
+        "achieved": false,
+        "description": "经历一次雷暴雨。",
+        "id": "ThunderAndLightning",
+        "name": "雷电交加"
+      },
+      {
+        "achieved": false,
+        "description": "经历一场龙卷风。",
+        "id": "TwistAndShout",
+        "name": "呼啸龙卷"
+      },
+      {
+        "achieved": false,
+        "description": "经历一次特殊的灾难。",
+        "id": "WhatThe",
+        "name": "这是……？"
+      },
+      {
+        "achieved": false,
+        "description": "同一座城市遭受十次灾难。",
+        "id": "EternalCity",
+        "name": "永恒不朽"
+      },
+      {
+        "achieved": false,
+        "description": "制造 10 个场景。",
+        "id": "Creator",
+        "name": "创造者"
+      },
+      {
+        "achieved": false,
+        "description": "战胜 10 次场景。",
+        "id": "WeHaveAWinner",
+        "name": "胜者王"
+      },
+      {
+        "achieved": false,
+        "description": "被场景打败 10 次。",
+        "id": "TheUnderdog",
+        "name": "败者寇"
+      },
+      {
+        "achieved": false,
+        "description": "拥有 3 条渡船航线。",
+        "id": "RejoiceAndBeFerry",
+        "name": "祝贺开通渡船线路"
+      },
+      {
+        "achieved": false,
+        "description": "拥有 15 条渡船航线。",
+        "id": "FerryFaerie",
+        "name": "渡船仙境"
+      },
+      {
+        "achieved": false,
+        "description": "拥有 3 条单轨列车线路。",
+        "id": "Triorail",
+        "name": "三条单轨"
+      },
+      {
+        "achieved": false,
+        "description": "拥有 10 条单轨列车线路。",
+        "id": "NotSoMono",
+        "name": "多线并发"
+      },
+      {
+        "achieved": false,
+        "description": "用缆车运输5000 名乘客。",
+        "id": "ClarkCable",
+        "name": "开通缆车"
+      },
+      {
+        "achieved": false,
+        "description": "用缆车运输20000名乘客。",
+        "id": "CablesGalore",
+        "name": "满是缆车"
+      },
+      {
+        "achieved": false,
+        "description": "拥有 3 条飞艇航线。",
+        "id": "BlimpBlimp",
+        "name": "飞船？飞艇"
+      },
+      {
+        "achieved": false,
+        "description": "拥有 10 条飞艇航线。",
+        "id": "PutSomeBlimpInYourBlimp",
+        "name": "飞艇满天飞"
+      },
+      {
+        "achieved": false,
+        "description": "拥有一个渡船和公共汽车换乘站、地铁-单轨列车-列车枢纽、单轨公共汽车枢纽和多平台列车站。",
+        "id": "ComboBreaker",
+        "name": "连弹打破者！"
+      },
+      {
+        "achieved": true,
+        "description": "命名一条道路。",
+        "id": "NomenEstOmen",
+        "name": "道路的命名"
+      },
+      {
+        "achieved": true,
+        "description": "命名 100 条道路。",
+        "id": "Centurion",
+        "name": "百夫长"
+      },
+      {
+        "achieved": true,
+        "description": "将道路命名为“Steve”。",
+        "id": "ItsCalledSteve",
+        "name": "此路叫做“Steve”"
+      },
+      {
+        "achieved": false,
+        "description": "赢得所有三个“公共交通情景”场景",
+        "id": "TotallyInMotion",
+        "name": "公共交通情景"
+      },
+      {
+        "achieved": false,
+        "description": "检查市民路线。",
+        "id": "Reporting",
+        "name": "报告！"
+      },
+      {
+        "achieved": false,
+        "description": "让你的城市中所有的居住区都被划分为自给住宅。",
+        "id": "SuperSelfSufficient",
+        "name": "超级自给"
+      },
+      {
+        "achieved": false,
+        "description": "让你的城市中所有的办公区都被划分为信息产业区。",
+        "id": "IToTheT",
+        "name": "从信息到技术"
+      },
+      {
+        "achieved": false,
+        "description": "让你的城市中所有的商业区都被划分为本地有机作物。",
+        "id": "Organistic",
+        "name": "有机城市"
+      },
+      {
+        "achieved": true,
+        "description": "所有发电设施均不使用原材料。",
+        "id": "GreenEnergy",
+        "name": "绿色能源"
+      },
+      {
+        "achieved": false,
+        "description": "建造下列任意环保学校：社区学校、创意艺术学院和现代技术培训学校",
+        "id": "FriendlyTeaching",
+        "name": "友好教学"
+      },
+      {
+        "achieved": false,
+        "description": "让你的城市中完全没有污染型工业，只有写字楼区和专业区。",
+        "id": "GreenestCity",
+        "name": "最绿色城市"
+      },
+      {
+        "achieved": false,
+        "description": "拥有一座使用公园工具制作的最高等级公园。",
+        "id": "TheParkToRuleAllParks",
+        "name": "公园之王"
+      },
+      {
+        "achieved": false,
+        "description": "使用公园工具建造10个公园。",
+        "id": "ParkingNotForbidden",
+        "name": "大修公园"
+      },
+      {
+        "achieved": false,
+        "description": "拥有一座包含所有动物园建筑的公园。",
+        "id": "Z00",
+        "name": "00动物园"
+      },
+      {
+        "achieved": false,
+        "description": "拥有5条徒步观光游览线路",
+        "id": "Ambulare",
+        "name": "徒步迷"
+      },
+      {
+        "achieved": false,
+        "description": "在城市中拥有一座公园维护部门，一座动物园，一座自然保护区与一座游乐园。",
+        "id": "MaintainThatPark",
+        "name": "维护公园"
+      },
+      {
+        "achieved": false,
+        "description": "拥有一座包含所有游乐园建筑的公园。",
+        "id": "CoasterTycoon",
+        "name": "过山车大亨"
+      },
+      {
+        "achieved": false,
+        "description": "拥有一座包含所有自然保护区建筑的公园。",
+        "id": "Naturally",
+        "name": "亲近自然"
+      },
+      {
+        "achieved": false,
+        "description": "拥有15条观光巴士路线。",
+        "id": "SightsToBeSeen",
+        "name": "待观之景"
+      },
+      {
+        "achieved": false,
+        "description": "将一个工业区升到5级",
+        "id": "FullCapacity",
+        "name": "全盛状态"
+      },
+      {
+        "achieved": false,
+        "description": "建设10个工业区",
+        "id": "SerialInvestor",
+        "name": "停不下来"
+      },
+      {
+        "achieved": false,
+        "description": "建造五座近海石油钻探平台",
+        "id": "OffshoreAssets",
+        "name": "海上资产"
+      },
+      {
+        "achieved": false,
+        "description": "建设所有独特工厂",
+        "id": "IndustryTycoon",
+        "name": "工业巨头"
+      },
+      {
+        "achieved": false,
+        "description": "递送一百万份邮件",
+        "id": "Postman",
+        "name": "快递劳模"
+      },
+      {
+        "achieved": false,
+        "description": "建设所有类型的公路收费站建筑",
+        "id": "JustTolling",
+        "name": "收费“劳模”"
+      },
+      {
+        "achieved": false,
+        "description": "建设10个仓库建筑",
+        "id": "ScalingUp",
+        "name": "蒸蒸日上"
+      },
+      {
+        "achieved": false,
+        "description": "拥有总共10个宿舍。",
+        "id": "StudentHousingProject",
+        "name": "学生住宿项目"
+      },
+      {
+        "achieved": false,
+        "description": "让15000名学生同时在校园里学习。",
+        "id": "GraduationNation",
+        "name": "教育之国"
+      },
+      {
+        "achieved": false,
+        "description": "使一个校园声望达到“著名”。",
+        "id": "DistinguishedAcademics",
+        "name": "杰出学者"
+      },
+      {
+        "achieved": false,
+        "description": "在同一座城市的同一所校园里建齐五个校队竞技场。",
+        "id": "VarsitySportsPatron",
+        "name": "校队体育赞助方"
+      },
+      {
+        "achieved": false,
+        "description": "建造所有的校园区域类型，并配齐建筑与学院。",
+        "id": "HigherLearning",
+        "name": "高等教育"
+      },
+      {
+        "achieved": false,
+        "description": "创作100件学术作品。",
+        "id": "AcademicScholar",
+        "name": "学术学者"
+      },
+      {
+        "achieved": false,
+        "description": "在一座拥有超过5000名学生的校园区域里，只靠学生支付的学费来满足校园维护费。",
+        "id": "ForForProfitEducation",
+        "name": "支持营利教育！"
+      },
+      {
+        "achieved": false,
+        "description": "养殖7,500,000单位的鱼类和海洋植物。",
+        "id": "Aquaculture",
+        "name": "水产养殖"
+      },
+      {
+        "achieved": false,
+        "description": "捕捞10,000,000单位的鱼。",
+        "id": "FisherKing",
+        "name": "渔夫之王"
+      },
+      {
+        "achieved": false,
+        "description": "建造地下地铁和城际公交车的中转站、公交车和城际公交车的中转站、火车和地上地铁中转站、大都市机场以及公交车和地下地铁中转站。",
+        "id": "MultidisciplinaryTransportTycoon",
+        "name": "跨领域交通大亨"
+      },
+      {
+        "achieved": false,
+        "description": "用无轨电车运载35,000名市民",
+        "id": "Trolleyface",
+        "name": "无轨电车的微笑"
+      },
+      {
+        "achieved": false,
+        "description": "用客运直升机运载15,000名市民",
+        "id": "WorldOfRotorcraft",
+        "name": "螺旋飞行器的世界"
+      },
+      {
+        "achieved": false,
+        "description": "在一周内让60名游客来航空俱乐部。",
+        "id": "ComeFlyWithMe",
+        "name": "和我一起展翅翱翔！"
+      },
+      {
+        "achieved": false,
+        "description": "用内陆污水处理厂处理20,000,000立方米的污水。",
+        "id": "TheWatersOfOurLives",
+        "name": "我们的生命之水"
+      },
+      {
+        "achieved": false,
+        "description": "使一个机场区域达到3级 ",
+        "id": "AirlineTycoon",
+        "name": "航空大亨 "
+      },
+      {
+        "achieved": false,
+        "description": "总共让10000名旅客通过机场区域 ",
+        "id": "Airlifter",
+        "name": "运输机 "
+      },
+      {
+        "achieved": false,
+        "description": "修建一个包含一个航站楼、一条跑道、一个停机位的机场 ",
+        "id": "AirportArchitect",
+        "name": "机场建造师 "
+      },
+      {
+        "achieved": false,
+        "description": "修建一个面积达到25000格的机场区域 ",
+        "id": "AirfieldExpertise",
+        "name": "机场专业技术 "
+      },
+      {
+        "achieved": false,
+        "description": "将客运航线票价调至最高 ",
+        "id": "HighCostCarrier",
+        "name": "高价航空公司 "
+      },
+      {
+        "achieved": false,
+        "description": "在单独步行区中建造10处冰淇淋铺广场。",
+        "id": "TheSweetestCity",
+        "name": "甜味人间"
+      },
+      {
+        "achieved": false,
+        "description": "使5处垃圾服务点到达容量上限。",
+        "id": "GarbageCollection",
+        "name": "清道夫之殇"
+      },
+      {
+        "achieved": false,
+        "description": "拥有分别以住宅、商业以及工作场所为区域重心的步行区各一处。",
+        "id": "VeryFocused",
+        "name": "专心致志"
+      },
+      {
+        "achieved": false,
+        "description": "通过投资获得₡5000000。",
+        "id": "CantBuyMeLove",
+        "name": "金钱换不来爱情"
+      },
+      {
+        "achieved": false,
+        "description": "拥有至少₡1000000现金。将所有资金转变为投资，然后坚持一个月不出售任何投资股份。",
+        "id": "AllIn",
+        "name": "一鼓作气"
+      },
+      {
+        "achieved": false,
+        "description": "拥有一座钱多到房子被淹没的银行建筑。",
+        "id": "CashFlow",
+        "name": "现金“流”"
+      },
+      {
+        "achieved": false,
+        "description": "在一周内通过运钞车运输₡2000000。",
+        "id": "SoMuchCash",
+        "name": "钱、钱、钱！"
+      },
+      {
+        "achieved": false,
+        "description": "使用贷款进行投资",
+        "id": "NoRiskNoFun",
+        "name": "高风险，高乐趣！"
+      },
+      {
+        "achieved": false,
+        "description": "每周在酒店中逗留的访客总计数达到500。",
+        "id": "VeryAccommodating",
+        "name": "宾客盈门"
+      },
+      {
+        "achieved": false,
+        "description": "组织3次酒店活动。",
+        "id": "PeakSeason",
+        "name": "旅游旺季"
+      },
+      {
+        "achieved": false,
+        "description": "拥有至少可容纳100名客人的任意五星级酒店接待的访客达到人数上限。",
+        "id": "FullyBooked",
+        "name": "客满！"
+      },
+      {
+        "achieved": false,
+        "description": "举办并完成一场赛车活动。",
+        "id": "StartYourEngines",
+        "name": "发动引擎！"
+      },
+      {
+        "achieved": false,
+        "description": "建造一条总长5公里的赛车活动路线。",
+        "id": "GrandCircuitPro",
+        "name": "超级环道职业赛"
+      },
+      {
+        "achieved": false,
+        "description": "建造一条总长3公里的赛跑活动路线。",
+        "id": "IRunThisCity",
+        "name": "城市跑者"
+      },
+      {
+        "achieved": false,
+        "description": "建造一条总长4公里的自行车活动路线。",
+        "id": "TourDeMetro",
+        "name": "环城骑行"
+      },
+      {
+        "achieved": false,
+        "description": "吸引1000名观众观看活动。",
+        "id": "FootTraffic",
+        "name": "人流如织"
+      },
+      {
+        "achieved": false,
+        "description": "举办一场夜间巡游。",
+        "id": "WhiteNight",
+        "name": "白夜"
+      },
+      {
+        "achieved": false,
+        "description": "举办最高级别的赛车活动。",
+        "id": "HeDidWhatInThisCup",
+        "name": "他在这届比赛做了什么？"
+      },
+      {
+        "achieved": false,
+        "description": "举办最高级别的巡游活动。",
+        "id": "GrandeParade",
+        "name": "震撼巡游"
+      }
+    ],
+    "platform_active": true,
+    "total": 135
+  },
+  "industrial_campaign": {
+    "state": "running",
+    "converted": 520,
+    "cursor": 527,
+    "initial": 1005,
+    "waiting_reason": "employment_recovery_needed"
+  },
+  "jobs": {
+    "Office": 5118,
+    "CommercialHigh": 649
+  },
+  "director": {
+    "file": "director-1796721752569.json",
+    "stop_reason": null
+  }
+}

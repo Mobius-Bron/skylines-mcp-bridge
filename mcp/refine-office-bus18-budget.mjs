@@ -1,0 +1,5 @@
+import{Workflow}from'./workflow.mjs';import{queryGame as q}from'./bridge-client.mjs';import{writeFile}from'node:fs/promises';
+const f=await Workflow.open('office-bus18-low-load-budget-refinement'),load=(await q('get_live_transit_loads')).data.lines.find(l=>l.line_id===178),before=(await q('get_live_building_diagnostics',{building_id:39940})).data;
+if(!load||load.onboard>load.capacity*.5||load.waiting>80)throw new Error('Load does not justify reducing this line');const r=await f.mutate('moderate_native_line_budget','set_live_line_budget',{line_id:178,budget:75});
+await writeFile('artifacts/verification/bus18-load-budget-refinement.json',JSON.stringify({at:new Date().toISOString(),before_load:load,before_office:before,change:r,note:'Native100→75 line allocation after observed19/360 onboard and17 waiting; gardens increased office service score to53. Retain Metro trunk capacity. Recheck service score and queues, not weekly averages alone.'},null,2));await f.finish();console.log(JSON.stringify({old_onboard:load.onboard,old_capacity:load.capacity,waiting:load.waiting,budget:75,office_score:before.native_office_service_score}));
+

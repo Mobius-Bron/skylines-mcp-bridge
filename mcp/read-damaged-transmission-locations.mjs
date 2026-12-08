@@ -1,0 +1,1 @@
+import{readFile}from'node:fs/promises';const b=JSON.parse(await readFile('artifacts/verification/south-ridge-local-outage-baseline.json','utf8'));console.log(JSON.stringify(b.bad.filter(x=>/StructureDamaged|Fire/.test(x.problems)).map(x=>({id:x.building_id,prefab:x.prefab,p:x.position,flags:x.flags,problems:x.problems}))));

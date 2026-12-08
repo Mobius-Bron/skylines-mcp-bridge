@@ -1,0 +1,1 @@
+import{queryGame as q}from'./bridge-client.mjs';const b=(await q('get_buildings',{min_x:100,min_z:-2800,max_x:900,max_z:-1800,limit:500})).data.items;console.log(JSON.stringify(b.filter(x=>/^Boulder/.test(x.prefab)).map(x=>({id:x.building_id,p:x.position,prefab:x.prefab}))));

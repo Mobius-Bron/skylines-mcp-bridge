@@ -1,0 +1,21 @@
+{
+  "reviewed_on": "2026-12-07",
+  "repositories": [
+    {
+      "name": "CityWeaverMCP",
+      "url": "https://github.com/TNJ2026/CityWeaverMCP",
+      "commit": "0b6fa91494f21f29d686506286ed2d1836c210bf",
+      "path": "reference/CityWeaverMCP",
+      "license": "Apache-2.0",
+      "purpose": "User-specified CS2 architecture and construction workflow reference"
+    },
+    {
+      "name": "cities-skylines-mcp",
+      "url": "https://github.com/jacklenzotti/cities-skylines-mcp",
+      "commit": "5c94dad288f942c0dbc432ced5f895b091b2a6c5",
+      "path": "reference/cities-skylines-mcp",
+      "license": "MIT",
+      "purpose": "Supplementary CS1 lifecycle, dispatch, build and manager API reference"
+    }
+  ]
+}

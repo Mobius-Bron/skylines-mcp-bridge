@@ -1,0 +1,135 @@
+[
+  {
+    "name": "reclaim-second-normally-emptied-landfill-23753",
+    "state": "completed",
+    "construction_net_display": 0,
+    "built_operations": 0,
+    "rezoned_or_new_cells": 0
+  },
+  {
+    "name": "west-port-direct-industrial-freight-tunnel",
+    "state": "completed",
+    "construction_net_display": 42720,
+    "built_operations": 4,
+    "rezoned_or_new_cells": 0
+  },
+  {
+    "name": "south-bay-employment-twelve-block-infrastructure",
+    "state": "completed",
+    "construction_net_display": 44960,
+    "built_operations": 66,
+    "rezoned_or_new_cells": 0
+  },
+  {
+    "name": "south-bay-civic-exhibition-metro-and-water-reserve",
+    "state": "completed",
+    "construction_net_display": 213000,
+    "built_operations": 11,
+    "rezoned_or_new_cells": 0
+  },
+  {
+    "name": "south-bay-civic-real-water-power-commissioning",
+    "state": "completed",
+    "construction_net_display": 7800,
+    "built_operations": 37,
+    "rezoned_or_new_cells": 0
+  },
+  {
+    "name": "south-bay-m3-physical-branch-and-service",
+    "state": "completed",
+    "construction_net_display": 35720,
+    "built_operations": 1,
+    "rezoned_or_new_cells": 0
+  },
+  {
+    "name": "south-bay-transit-first-commercial-office-opening",
+    "state": "completed",
+    "construction_net_display": 3840,
+    "built_operations": 8,
+    "rezoned_or_new_cells": 2787
+  },
+  {
+    "name": "green-transition-three-extra-treatment-plants",
+    "state": "completed",
+    "construction_net_display": 51880,
+    "built_operations": 9,
+    "rezoned_or_new_cells": 0
+  },
+  {
+    "name": "green-transition-retire-final-three-direct-outlets",
+    "state": "completed",
+    "construction_net_display": 0,
+    "built_operations": 0,
+    "rezoned_or_new_cells": 0
+  },
+  {
+    "name": "west-metro-first-green-density-pilot",
+    "state": "completed",
+    "construction_net_display": 0,
+    "built_operations": 0,
+    "rezoned_or_new_cells": 54
+  },
+  {
+    "name": "central-metro-green-industry-office-pilot",
+    "state": "completed",
+    "construction_net_display": 0,
+    "built_operations": 0,
+    "rezoned_or_new_cells": 36
+  },
+  {
+    "name": "metro-green-density-first-expansion",
+    "state": "completed",
+    "construction_net_display": 0,
+    "built_operations": 0,
+    "rezoned_or_new_cells": 48
+  },
+  {
+    "name": "green-transition-evidence-based-transit-capacity",
+    "state": "completed",
+    "construction_net_display": 0,
+    "built_operations": 0,
+    "rezoned_or_new_cells": 0
+  },
+  {
+    "name": "green-transition-central-landfill-48007-emptying",
+    "state": "completed",
+    "construction_net_display": 0,
+    "built_operations": 0,
+    "rezoned_or_new_cells": 0
+  },
+  {
+    "name": "green-transition-linlan-native-priority-road",
+    "state": "completed",
+    "construction_net_display": 0,
+    "built_operations": 0,
+    "rezoned_or_new_cells": 0
+  },
+  {
+    "name": "green-firm-nuclear-utility-reserve",
+    "state": "completed",
+    "construction_net_display": 201440,
+    "built_operations": 5,
+    "rezoned_or_new_cells": 0
+  },
+  {
+    "name": "clean-firm-power-four-campus-solar-standby",
+    "state": "completed",
+    "construction_net_display": 0,
+    "built_operations": 0,
+    "rezoned_or_new_cells": 0
+  },
+  {
+    "name": "m3-south-bay-university-through-service",
+    "state": "completed",
+    "construction_net_display": 0,
+    "built_operations": 0,
+    "rezoned_or_new_cells": 0
+  },
+  {
+    "name": "m1-transfer-load-observed-capacity-increase",
+    "state": "completed",
+    "construction_net_display": 0,
+    "built_operations": 0,
+    "rezoned_or_new_cells": 0
+  }
+]

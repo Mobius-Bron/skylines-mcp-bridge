@@ -1,0 +1,17 @@
+import{Workflow}from'./workflow.mjs';import{queryGame as q}from'./bridge-client.mjs';import{surveyBuildings,surveyNetworks}from'./city-survey.mjs';import{readFile,writeFile}from'node:fs/promises';
+const f=await Workflow.open('northbank-academic-homes-shops-and-feeder'),civic=JSON.parse(await readFile('artifacts/workflows/northbank-school-library-child-clinic-city-hall.json','utf8')).facilities;
+for(const b of Object.values(civic)){const s=(await q('get_live_facility_status',{building_id:b.building_id})).data;if(!s.flags.includes('Active')||/Electricity|WaterNotConnected|Sewage/.test(s.problems))throw new Error('Facility not supplied '+b.building_id+' '+s.problems);}
+const roads=(await surveyNetworks()).data.items.filter(s=>/Road/.test(s.prefab));function nearest(x,z){return roads.map(s=>{const dx=s.end.x-s.start.x,dz=s.end.z-s.start.z,t=Math.max(.1,Math.min(.9,((x-s.start.x)*dx+(z-s.start.z)*dz)/(dx*dx+dz*dz)));return{s,d:Math.hypot(s.start.x+t*dx-x,s.start.z+t*dz-z)};}).sort((a,b)=>a.d-b.d)[0].s.segment_id;}
+let id;for(const[i,[x,z]]of[[-1320,-406],[-1060,-166],[-994,240],[-1260,326],[-1540,326],[-1886,200],[-1606,-320]].entries()){
+ const a={segment_id:nearest(x,z),x,z},r=await f.mutate('stop_'+i,i===0?'create_live_bus_line':'add_live_bus_stop',i===0?{name:'14 北岸书院与西城地铁',...a}:{line_id:id,...a});id=r.line_id;
+}await f.mutate('finish_bus','finish_live_bus_line',{line_id:id});
+const district=await f.mutate('district','create_live_district',{name:'北岸书院',min_x:-1740,min_z:64,max_x:-960,max_z:400});for(const policy of['FreeTransport','RecreationBoost','Recycling'])await f.mutate('policy_'+policy,'set_live_policy',{district_id:district.district_id,policy,enabled:true});
+const rock=(await surveyBuildings()).data.items.find(b=>b.building_id===21835&&b.prefab==='Boulder 01');if(!rock)throw new Error('Original boulder must remain');
+const reserves=[{min_x:rock.position.x-40,max_x:rock.position.x+40,min_z:rock.position.z-40,max_z:rock.position.z+40},{min_x:-1464,max_x:-1456,min_z:152,max_z:312},{min_x:-1304,max_x:-1296,min_z:152,max_z:312},{min_x:-1104,max_x:-1096,min_z:152,max_z:312}];
+function subtract(r,c){const x0=Math.max(r.min_x,c.min_x),x1=Math.min(r.max_x,c.max_x),z0=Math.max(r.min_z,c.min_z),z1=Math.min(r.max_z,c.max_z);if(x0>=x1||z0>=z1)return[r];return[{...r,max_x:x0},{...r,min_x:x1},{min_x:x0,max_x:x1,min_z:r.min_z,max_z:z0},{min_x:x0,max_x:x1,min_z:z1,max_z:r.max_z}].filter(p=>p.min_x<p.max_x&&p.min_z<p.max_z);}
+const total={};for(const[label,zone,rect]of[
+ ['shops','CommercialLow',{min_x:-1680,max_x:-1568,min_z:108,max_z:132}],['shops_east','CommercialLow',{min_x:-1440,max_x:-1360,min_z:108,max_z:132}],
+ ['garden_houses','ResidentialLow',{min_x:-1188,max_x:-1012,min_z:280,max_z:308}],['apartments','ResidentialHigh',{min_x:-1708,max_x:-1012,min_z:156,max_z:308}],
+ ['east_link_homes','ResidentialHigh',{min_x:-1036,max_x:-1012,min_z:-136,max_z:128}]
+ ]){let pieces=[rect];for(const reserve of reserves)pieces=pieces.flatMap(r=>subtract(r,reserve));let cells=0;for(const[i,r]of pieces.entries())cells+=(await f.mutate(label+'_'+i,'paint_zones',{...r,zone})).changed_cells;total[label]=cells;}
+f.record.opening={district,bus_line:id,zoning:total,preserved_boulder:21835,walking_corridors_reserved:true,physical_cross_block_paths_not_yet_verified:true};await f.finish();await writeFile('artifacts/verification/northbank-opening.json',JSON.stringify({at:new Date().toISOString(),...f.record.opening},null,2));console.log(JSON.stringify(f.record.opening));

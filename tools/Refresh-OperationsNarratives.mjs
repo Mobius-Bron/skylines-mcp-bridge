@@ -1,0 +1,23 @@
+import{readFile,writeFile}from'node:fs/promises';import{queryGame as q}from'../mcp/bridge-client.mjs';
+import{surveyBuildings}from'../mcp/city-survey.mjs';
+const dir=new URL('../docs/城市运营/',import.meta.url),read=n=>readFile(new URL(n,dir),'utf8'),write=(n,t)=>writeFile(new URL(n,dir),t);
+const status=await q('get_game_status'),c=(await q('get_city_summary')).data,e=(await q('get_economy')).data,s=(await q('get_city_services')).data,t=(await q('get_live_transport')).data.items.filter(x=>x.complete&&!x.flags.includes('Temporary')),a=(await q('get_achievements')).data;
+const base=JSON.parse(await read('数据/成就基线.json'));const baseline=new Set(base.items.filter(x=>x.achieved).map(x=>x.id));
+const at=new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',dateStyle:'long',timeStyle:'medium'}).format(new Date());
+const lines=[['读取时间',at+'，Asia/Shanghai'],['城市和地图',c.city_name+'，'+c.map_name],['人口',c.population],['资金及报告净额',c.money_display+'；'+e.cash_delta_display],['公共交通',t.map(x=>`${x.name}：${x.vehicles}辆，居民客流原生均值${x.resident_passengers_native_average}`).join('；')],['已购土地','中央、西侧、西南共3格'],['供水/排污',`${s.water_consumption}/${s.water_capacity}；${s.sewage_accumulation}/${s.sewage_capacity}`],['供电',`${s.electricity_consumption}/${s.electricity_capacity}`],['教育','小学容量${s.school_primary_capacity}、高中${s.school_secondary_capacity}、大学${s.university_capacity}'],['垃圾','5处填埋场和4座焚烧厂；历史储量与实际收运分开评价'],['成就',`${a.achieved}/${a.total}；初始基线${baseline.size}，之后新增${a.achieved-baseline.size}`],['桥接','主0.2.0、辅助0.5.0-live，共74工具；同一城市会话'],['存档','最近手工原生存档仍为澄湾_005_增长与绿色供电；当前运行已大幅超过它，按用户要求无例行保存退出']];
+lines.find(x=>x[0]==='教育')[1]=`小学容量${s.school_primary_capacity}、高中${s.school_secondary_capacity}、大学${s.university_capacity}`;
+const live=await q('get_live_capabilities');
+lines.find(x=>x[0]==='桥接')[1]=`主0.2.0、辅助${live.meta.bridge_version}，共${39+live.data.tools.length}工具；同一城市会话，里程碑原生自动看护已启用`;
+const tiles=(await q('get_live_tiles')).data.items.filter(x=>x.owned);lines.find(x=>x[0]==='已购土地')[1]=`${tiles.length}格：中央、西侧、西南、东侧铁路地块`;
+const tileLabels={'2,2':'中央','1,2':'西侧','1,1':'西南','3,2':'东侧铁路','2,1':'南岭','3,1':'东南','0,2':'西海岸'};
+lines.find(x=>x[0]==='已购土地')[1]=`${tiles.length}格：${tiles.map(t=>tileLabels[t.x+','+t.z]??('('+t.x+','+t.z+')')).join('、')}`;
+const permanent=(await surveyBuildings()).data.items;
+lines.find(x=>x[0]==='垃圾')[1]=`${permanent.filter(b=>b.prefab==='Landfill Site').length}处填埋场和${permanent.filter(b=>b.prefab==='Combustion Plant').length}座焚烧厂；历史库存、实际处理与收运告警分别评价`;
+lines.find(x=>x[0]==='存档')[1]='按用户批准仅一次不退出保存“澄湾_008_环保转型前分支”，供以后逆向成就使用；文件及原生元数据已核验，未重载测试，不恢复例行阶段存档';
+lines.push(['清洁能源',`${permanent.filter(b=>b.prefab==='Solar Power Plant').length}座太阳能；两座煤电和一座油电停机备用。焚烧厂仍发电且有污染，尚非零污染能源系统`]);
+lines.push(['城际铁路','东站已接原铁路两向并实际开行，客流已由原生车站统计核验']);
+let md=await read('README.md');md=md.replace(/## 当前城市[\s\S]*?## 后续维护约定/u,'## 当前城市\n\n| 项目 | 已核对状态 |\n| --- | --- |\n'+lines.map(x=>'| '+x.join(' | ')+' |').join('\n')+'\n\n## 后续维护约定');await write('README.md',md);
+const completed=a.items.filter(x=>x.achieved).map(x=>`| ${x.name} | ${x.id} | ${x.description} | ${baseline.has(x.id)?'首次读取时已完成':['DoesMyBumLookBigInThis','FreneticPlayer'].includes(x.id)?'本次运行出现；触发操作归属不确定':'正常运营期间新增，平台已确认'} |`).join('\n');
+md=await read('成就进度.md');const rest=md.slice(md.indexOf('## 全部明细'));await write('成就进度.md',`# 澄湾成就进度\n\n核验时间：${at}，Asia/Shanghai。只按平台achieved标志统计。\n\n| 统计 | 数量 |\n| --- | ---: |\n| 平台成就总数 | ${a.total} |\n| 当前已完成 | ${a.achieved} |\n| 当前未完成 | ${a.total-a.achieved} |\n| 初始基线 | ${baseline.size} |\n| 基线后新增 | ${a.achieved-baseline.size} |\n\n## 当前已完成\n\n| 成就 | 平台ID | 原生条件 | 归属 |\n| --- | --- | --- | --- |\n${completed}\n\n最近新增已包括“攀登上社交阶梯”“安全都市”“以牙还牙”；对应正常教育、连续低犯罪率和一年税差运营。工业税率在税差成就完成后已恢复11%。\n\n${rest}`);
+console.log(JSON.stringify({at,population:c.population,achievements:a.achieved,session:status.meta.session_id,operating_lines:t.length}));
+

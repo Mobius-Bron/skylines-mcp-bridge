@@ -1,0 +1,3 @@
+import{queryGame as q}from'./bridge-client.mjs';import{readFile}from'node:fs/promises';
+const r=JSON.parse(await readFile('artifacts/workflows/south-skilled-jobs-metro-and-regional-services.json','utf8'));for(const e of Object.values(r.steps)){const d=e.operation?.result?.details;if(d?.building_id){const s=(await q('get_live_facility_status',{building_id:d.building_id})).data;console.log(JSON.stringify({id:d.building_id,prefab:s.prefab,flags:s.flags,problems:s.problems}));}}
+const b=(await q('get_buildings',{min_x:2700,min_z:-1150,max_x:2780,max_z:-1060,limit:50})).data.items.find(b=>b.building_id===43822);console.log(JSON.stringify({metro:b}));

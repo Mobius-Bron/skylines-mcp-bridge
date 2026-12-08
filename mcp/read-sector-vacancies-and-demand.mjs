@@ -1,0 +1,1 @@
+import{queryGame as q}from'./bridge-client.mjs';const a=(await q('get_live_city_audit')).data;console.log(JSON.stringify({residential:a.residential_native,commercial:a.commercial_native,industrial:a.industrial_native,office:a.office_native,production:a.production_native}));

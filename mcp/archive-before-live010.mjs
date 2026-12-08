@@ -1,0 +1,2 @@
+import{queryGame as q}from'./bridge-client.mjs';import{writeFile}from'node:fs/promises';
+await writeFile('artifacts/verification/guardian-before010.json',JSON.stringify(await q('get_live_milestone_state'),null,2));await writeFile('artifacts/director-stop','Add native cemetery emptying and accurate waste measurements; same city and process.');console.log(JSON.stringify({archived:true,city:(await q('get_city_summary')).data}));

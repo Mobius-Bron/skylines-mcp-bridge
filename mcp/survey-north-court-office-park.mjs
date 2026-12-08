@@ -1,0 +1,4 @@
+import{queryGame as q}from'./bridge-client.mjs';import{writeFile}from'node:fs/promises';
+const samples=[];for(const x of[-1800,-1400,-1000])for(const z of[400,640,880]){const s=(await q('sample_terrain',{x,z})).data;samples.push({x,z,...s,dry:s.surface_y-s.terrain_y<.25});}
+const n=(await q('get_networks',{min_x:-1900,min_z:360,max_x:-900,max_z:950,limit:1000})).data,b=(await q('get_buildings',{min_x:-1900,min_z:360,max_x:-900,max_z:950,limit:500})).data;
+await writeFile('artifacts/verification/north-court-office-park-site-survey.json',JSON.stringify({at:new Date().toISOString(),samples,n,b},null,2));console.log(JSON.stringify({samples:samples.map(p=>({x:p.x,z:p.z,y:p.terrain_y,dry:p.dry})),corridors:n.items.filter(s=>/Road|Highway|Train/.test(s.prefab)).map(s=>({id:s.segment_id,p:s.prefab,a:s.start,b:s.end})),buildings:b.items}));

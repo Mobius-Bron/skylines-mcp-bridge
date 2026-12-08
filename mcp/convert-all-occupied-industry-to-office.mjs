@@ -1,0 +1,34 @@
+import{Workflow}from'./workflow.mjs';import{queryGame as q}from'./bridge-client.mjs';import{surveyBuildings}from'./city-survey.mjs';import{readFile,writeFile,access}from'node:fs/promises';import{operationToolFor}from'./live-tool-names.mjs';
+const baseline=JSON.parse(await readFile('artifacts/verification/user-expanded-housing-industry-office-baseline.json','utf8')),assets=JSON.parse(await readFile('artifacts/verification/loaded-building-assets.json','utf8')),byName=new Map(assets.map(a=>[a.name,a]));
+const f=await Workflow.open('user-authorized-all-industry-to-green-office'),file='artifacts/verification/all-occupied-industry-office-progress.json';
+f.record.campaign??={authorization:'User explicitly requests ALL industrial areas replaced by green offices, after adding many high-density homes. Only private industrial growables; no housing, public service, roads or scenery demolition.',initial_industrial_count:baseline.industry.length,targets:baseline.industry,cursor:0,pass:0,attempt:0,converted_ids:[],results:[],audit:[]};await f.persist();const c=f.record.campaign;
+const converted=new Set(c.converted_ids);
+c.waiting_reason=null;
+async function save(){c.converted_ids=[...converted];c.updated_at=new Date().toISOString();await f.persist();await writeFile(file,JSON.stringify({session_id:f.record.session_id,state:f.record.state,...c},null,2));}
+for(const[label,step]of Object.entries(f.record.steps)){if(!step.submission||step.operation?.state==='completed')continue;if(step.operation&&['failed','outcome_unknown'].includes(step.operation.state))continue;let op=(await q(operationToolFor(step.name,step.submission.meta),{operation_id:step.submission.data.operation_id})).data;
+for(let i=0;i<30&&['queued','scheduled','executing'].includes(op.state);i++){await new Promise(r=>setTimeout(r,200));op=(await q(operationToolFor(step.name,step.submission.meta),{operation_id:op.operation_id})).data;}step.operation=op;await f.persist();if(op.state!=='completed')throw new Error('Inspect pending/unknown prior operation '+label);if(op.result?.removed_buildings)for(const id of op.result.removed_buildings)converted.add(id);if(op.result?.removed_building)converted.add(op.result.removed_building);}
+function bounds(b,depth){const a=b.angle*Math.PI/180,w=(byName.get(b.prefab)?.width_cells??4)*4,h=depth*4,hx=Math.abs(Math.cos(a))*w+Math.abs(Math.sin(a))*h+.05,hz=Math.abs(Math.sin(a))*w+Math.abs(Math.cos(a))*h+.05;return{min_x:b.position.x-hx,max_x:b.position.x+hx,min_z:b.position.z-hz,max_z:b.position.z+hz};}
+async function stageAudit(){const city=(await q('get_city_summary')).data,a=(await q('get_live_city_audit')).data;c.audit.push({at:new Date().toISOString(),city,audit:a});await save();console.log(JSON.stringify({converted:converted.size,cursor:c.cursor,total:c.targets.length,population:city.population,unemployment:a.unemployment_percent,imports:a.imports_native,exports:a.exports_native,workplaces:a.workplaces}));if(city.paused||city.forced_paused)throw new Error('Simulation paused: inspect controller/user state before more redevelopment');
+if(a.unemployment_percent>25){for(let i=0;i<12;i++){await new Promise(r=>setTimeout(r,10000));const next=(await q('get_live_city_audit')).data;if(next.unemployment_percent<=22)break;if(i===11){c.waiting_reason='employment_recovery_needed';await save();throw new Error('Employment recovery needed before more demolition');}}}}
+let sinceAudit=0;
+while(c.pass<3){
+for(;c.cursor<c.targets.length;c.cursor++){
+try{await access('artifacts/industrial-office-stop');c.waiting_reason='requested_campaign_stop';await save();throw new Error('Industrial office campaign stopped by marker');}catch(e){if(e.code!=='ENOENT')throw e;}
+const old=c.targets[c.cursor],local=(await q('get_buildings',{min_x:old.position.x-40,max_x:old.position.x+40,min_z:old.position.z-40,max_z:old.position.z+40,limit:100})).data.items,b=local.find(x=>x.building_id===old.building_id&&Math.hypot(x.position.x-old.position.x,x.position.z-old.position.z)<.5);
+if(!b||byName.get(b.prefab)?.service!=='Industrial')continue;if(b.flags.includes('Untouchable')||byName.get(b.prefab)?.ai!=='IndustrialBuildingAI'){c.results.push({id:b.building_id,state:'protected_or_non_generic_asset',prefab:b.prefab});continue;}
+let result,success=false,lastBounds;
+for(const depth of[4,3,2,1]){const area=bounds(b,depth);lastBounds=area;const serial=c.attempt++,label='factory_'+b.building_id+'_attempt_'+serial;await save();let preview;
+try{preview=await f.mutate(label+'_quote','preview_live_green_redevelopment',{...area,source_zone:'Industrial',target_zone:'Office'});}catch(e){const op=f.record.steps[label+'_quote']?.operation;if(op?.state!=='failed'||!/PARTIAL_BUILDING|PILOT_LIMIT|NON_SOURCE_OR_PROTECTED|REQUIRE_1_TO_256/.test(op.error??''))throw e;c.results.push({id:b.building_id,state:'native_quote_rejected',depth,error:op.error});continue;}
+if(preview.plan.home_assigned_citizen_records!==0||!preview.plan.affected_buildings.some(x=>x.building_id===b.building_id))continue;
+try{result=await f.mutate(label+'_apply','apply_live_green_redevelopment',{quote_id:preview.quote_id,allow_occupied:true});}catch(e){const op=f.record.steps[label+'_apply']?.operation;if(op?.state==='failed'&&op.error==='PLAN_CHANGED_REQUOTE'){c.results.push({id:b.building_id,state:'not_applied_plan_changed'});continue;}throw e;}
+for(const id of result.removed_buildings)converted.add(id);c.results.push({id:b.building_id,state:'normally_redeveloped',bounds:area,result});success=true;break;
+}
+if(!success){const serial=c.attempt++,label='fallback_'+b.building_id+'_'+serial;await save();const quote=await f.mutate(label+'_quote','preview_live_building_removal',{building_id:b.building_id});if(quote.service!=='Industrial'||quote.prefab!==b.prefab)throw new Error('Fallback target changed: preserve occupants');
+const removed=await f.mutate(label+'_remove','remove_live_building',{quote_id:quote.quote_id,allow_occupied:true,allow_service_or_original:false});
+const zoning=await f.mutate(label+'_vacant_office','rezone_live_vacant_cells',{...bounds(b,4),source_zone:'Industrial',target_zone:'Office'});converted.add(b.building_id);c.results.push({id:b.building_id,state:'normal_bulldoze_then_vacant_rezone',removed,zoning});}
+sinceAudit++;await save();if(converted.size>baseline.industry.length*1.2)throw new Error('Unexpected factory respawn rate: inspect remaining zoning');if(sinceAudit>=4){await new Promise(r=>setTimeout(r,10000));await stageAudit();sinceAudit=0;}
+}
+const remaining=(await surveyBuildings()).data.items.filter(b=>byName.get(b.prefab)?.service==='Industrial');c.pass++;c.remaining=remaining;await save();if(!remaining.length){await f.finish();await save();console.log(JSON.stringify({state:'all_industrial_buildings_removed',converted:converted.size,passes:c.pass}));process.exit(0);}c.targets=remaining;c.cursor=0;await save();
+}
+throw new Error('Remaining industrial exceptions require individual inspection');
+

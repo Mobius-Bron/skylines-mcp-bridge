@@ -1,0 +1,5 @@
+import{queryGame as q}from'./bridge-client.mjs';import{writeFile}from'node:fs/promises';
+const samples=[];for(const x of[200,500,800])for(const z of[-1900,-2100,-2400,-2680]){const p=(await q('sample_terrain',{x,z})).data;samples.push({x,z,...p,dry:p.surface_y-p.terrain_y<.25});}
+const n=(await q('get_networks',{min_x:100,min_z:-2800,max_x:900,max_z:-1800,limit:1000})).data,b=(await q('get_buildings',{min_x:144,min_z:-2780,max_x:856,max_z:-1860,limit:500})).data;
+const unique=(await q('get_live_prefab',{name:'Friendly Neighborhood'})).data;
+await writeFile('artifacts/verification/east-ridge-residential-site-survey.json',JSON.stringify({at:new Date().toISOString(),samples,networks:n,buildings:b,unique},null,2));console.log(JSON.stringify({samples:samples.map(p=>({x:p.x,z:p.z,y:p.terrain_y,dry:p.dry})),corridors:n.items.filter(x=>/Highway|Train|Road|Power Line/.test(x.prefab)).map(x=>({id:x.segment_id,p:x.prefab,a:x.start,b:x.end})),buildings:b.items,unique:{width:unique.width,length:unique.length,unlocked:unique.unlocked,owned:unique.owned_content_available,cost:unique.construction_cost_raw}}));

@@ -1,0 +1,1 @@
+import{queryGame as q}from'./bridge-client.mjs';const p=(await q('get_live_prefab',{name:'University_EU'})).data;console.log(JSON.stringify(p));const a=(await q('get_live_city_audit')).data;console.log(JSON.stringify({unemployment:a.unemployment_percent,workers:a.workers,workplaces:a.workplaces,office:a.office_native,dead:a.waiting_dead,traffic:a.traffic_flow_percent}));

@@ -1,0 +1,11 @@
+import{Workflow}from'./workflow.mjs';
+import{queryGame as q}from'./bridge-client.mjs';
+const f=await Workflow.open('clean-employment-tax-incentives-and-landfill-reclaim');
+const before=(await q('get_city_summary')).data;
+for(const[service,rate]of[['Office',9],['Industrial',11],['Commercial',11]])await f.mutate('tax_'+service,'set_tax_rate',{service,rate});
+const landfill=(await q('get_live_facility_status',{building_id:44665})).data;
+if(landfill.prefab!=='Landfill Site'||landfill.waste?.stored_units!==0||!landfill.problems.includes('EmptyingFinished'))throw new Error('Landfill not confirmed normally empty');
+const quote=await f.mutate('quote_empty_landfill','preview_live_building_removal',{building_id:44665});
+await f.mutate('reclaim_empty_landfill','remove_live_building',{quote_id:quote.quote_id,allow_occupied:false,allow_service_or_original:true});
+f.record.note='Office taxes 9%, industrial/commercial 11%; original residential tax 11% retained. Normally emptied 44665 reclaimed only after native stored_units=0, not deleting waste.';
+f.record.before=before;f.record.after=(await q('get_city_summary')).data;await f.finish();console.log(JSON.stringify({before:before.population,after:f.record.after,landfill:landfill.waste}));

@@ -1,0 +1,3 @@
+import{queryGame as q}from'./bridge-client.mjs';import{writeFile}from'node:fs/promises';
+const results=[];for(const building_id of[35956,45992,16579,34785,26167,34085,23242,38391]){const s=(await q('get_live_facility_status',{building_id})).data;results.push({building_id,flags:s.flags,problems:s.problems,status:s.status,vehicles:s.own_vehicles.length});}
+const a=(await q('get_live_city_audit')).data;const r={at:new Date().toISOString(),facilities:results,waiting_dead:a.waiting_dead,buried:a.buried,burial_capacity:a.burial_capacity,cremation_capacity:a.cremation_capacity,city:(await q('get_city_summary')).data};await writeFile('artifacts/verification/emergency-recovery-current.json',JSON.stringify(r,null,2));console.log(JSON.stringify(r));

@@ -1,0 +1,18 @@
+import { Workflow } from './workflow.mjs';
+import { queryGame } from './bridge-client.mjs';
+const city = (await queryGame('get_city_summary')).data;
+if (!city.paused || city.city_name !== '澄湾' || city.money_display < 70000) throw new Error('Require paused city and expansion funds');
+if ((await queryGame('get_ui_state')).data.modal_input) throw new Error('User/modal UI active');
+const flow = await Workflow.open('opposite-bank-road-grid');
+await flow.network('south_incoming', { prefab:'Basic Road', start_x:-94.04628,start_z:-897.7794,start_node:17500,end_x:-94,end_z:-740 });
+await flow.network('arrival_street', { prefab:'Basic Road',start_x:-94,start_z:-740,end_x:-240,end_z:-740 });
+await flow.network('south_outgoing', { prefab:'Basic Road',start_x:-123.5577,start_z:-898.3077,start_node:8924,end_x:-240,end_z:-820 });
+await flow.network('exit_street', { prefab:'Basic Road',start_x:-240,start_z:-820,end_x:-240,end_z:-740 });
+await flow.network('main_south', { prefab:'Basic Road',start_x:-240,start_z:-740,end_x:-240,end_z:-500 });
+await flow.network('main_north', { prefab:'Basic Road',start_x:-240,start_z:-500,end_x:-240,end_z:-260 });
+await flow.network('south_cross', { prefab:'Basic Road',start_x:-240,start_z:-740,end_x:-480,end_z:-740 });
+await flow.network('middle_cross', { prefab:'Basic Road',start_x:-240,start_z:-500,end_x:-480,end_z:-500 });
+await flow.network('north_cross', { prefab:'Basic Road',start_x:-240,start_z:-260,end_x:-480,end_z:-260 });
+await flow.network('west_south', { prefab:'Basic Road',start_x:-480,start_z:-740,end_x:-480,end_z:-500 });
+await flow.network('west_north', { prefab:'Basic Road',start_x:-480,start_z:-500,end_x:-480,end_z:-260 });
+await flow.finish();

@@ -1,0 +1,10 @@
+import{queryGame as q}from'./bridge-client.mjs';
+import{surveyBuildings,surveyNetworks}from'./city-survey.mjs';
+import{writeFile,readFile}from'node:fs/promises';
+const b=(await surveyBuildings()).data.items,n=(await surveyNetworks()).data.items;
+const assets=JSON.parse(await readFile('artifacts/verification/loaded-building-assets.json','utf8')),byName=new Map(assets.map(a=>[a.name,a]));
+const metros=b.filter(x=>/metro/i.test(x.prefab));
+const candidates=b.filter(x=>!x.flags.includes('HighDensity')&&byName.get(x.prefab)?.service==='Residential').map(x=>({...x,asset:byName.get(x.prefab),metro:metros.map(m=>({id:m.building_id,d:Math.hypot(x.position.x-m.position.x,x.position.z-m.position.z)})).sort((a,b)=>a.d-b.d)[0]})).filter(x=>x.metro?.d<500).sort((a,b)=>a.metro.d-b.metro.d);
+const result={at:new Date().toISOString(),city:(await q('get_city_summary')).data,buildings:b,networks:n,metros,candidates,loads:(await q('get_live_transit_loads')).data};
+await writeFile('artifacts/verification/green-pilot-survey.json',JSON.stringify(result,null,2));
+console.log(JSON.stringify({candidate_count:candidates.length,candidates:candidates.slice(0,12),metros:metros.map(m=>({id:m.building_id,p:m.position})),sample_buildings:b.filter(x=>x.prefab.includes('H1')).slice(0,3),loads:result.loads.lines.map(l=>({id:l.line_id,name:l.name,on:l.onboard,cap:l.capacity,wait:l.waiting}))}));

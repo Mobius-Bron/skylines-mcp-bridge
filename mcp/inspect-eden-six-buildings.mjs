@@ -1,0 +1,4 @@
+import{queryGame as q}from'./bridge-client.mjs';import{surveyBuildings}from'./city-survey.mjs';import{writeFile}from'node:fs/promises';
+const b=(await surveyBuildings()).data.items,result=[];
+for(const name of['Statue of Industry','Friendly Neighborhood','Official Park','Business Park','Servicing Services','Cathedral of Plentitude']){const p=(await q('get_live_prefab',{name})).data;result.push({name,unlocked:p.unlocked,owned:p.owned_content_available,width:p.width,length:p.length,cost:p.construction_cost_raw,milestone:p.milestone,built:b.filter(b=>b.prefab===name),conditions:p.milestone?(await q('get_live_progression_conditions',{filter:p.milestone,limit:20})).data:null});}
+await writeFile('artifacts/verification/eden-six-native-readiness.json',JSON.stringify({at:new Date().toISOString(),result},null,2));console.log(JSON.stringify(result));

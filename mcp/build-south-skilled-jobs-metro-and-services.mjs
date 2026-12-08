@@ -1,0 +1,7 @@
+import{Workflow}from'./workflow.mjs';import{queryGame as q}from'./bridge-client.mjs';import{readFile}from'node:fs/promises';
+const infra=JSON.parse(await readFile('artifacts/workflows/east-port-south-twelve-block-skilled-jobs-infrastructure.json','utf8'));if(infra.state!=='completed')throw new Error('Infrastructure incomplete');
+const f=await Workflow.open('south-skilled-jobs-metro-and-regional-services');let built;
+for(const x of[2740,2760,2700]){const a={prefab:'Metro Entrance',x,z:-1096,angle:180};try{const p=await f.mutate('metro_check_'+x,'preview_live_building',a);console.log(JSON.stringify({x,p}));if(p.state==='preview_ready'){built=await f.building('south_metro',a,{live:true,budget:1500000});break;}}catch(e){console.log(JSON.stringify({x,error:e.message}));}}
+if(!built)throw new Error('No native valid south metro site');
+for(const[label,prefab,x,z,budget]of[['regional_clinic','medicalclinicEU',2400,-1744,1000000],['regional_fire','Fire_Station_EU',2460,-1744,6000000],['regional_cremation','Crematory',2520,-1744,2500000],['regional_police','Police Headquarters EU',2640,-1744,6000000],['workers_garden','Regular Park',2720,-1744,100000]]){const a={prefab,x,z,angle:0};try{const p=await f.mutate(label+'_check','preview_live_building',a);console.log(JSON.stringify({label,p}));if(p.state==='preview_ready')await f.building(label,a,{live:true,budget});}catch(e){console.log(JSON.stringify({label,error:e.message}));}}
+f.record.metro_id=built.details.building_id;await f.finish();console.log(JSON.stringify({metro:built.details}));

@@ -1,0 +1,3 @@
+import{Workflow}from'./workflow.mjs';import{queryGame as q}from'./bridge-client.mjs';import{writeFile}from'node:fs/promises';
+const f=await Workflow.open('m1-transfer-load-observed-capacity-increase'),before=(await q('get_live_transit_loads')).data.lines.find(l=>l.line_id===62);
+const result=await f.mutate('native_m1_line_125','set_live_line_budget',{line_id:62,budget:125});await writeFile('artifacts/verification/m1-transfer-load-budget-125.json',JSON.stringify({at:new Date().toISOString(),before,result,note:'Eight observations after M3 through service show M1 waits1296–1451 with seven trains. Moderate native increase100→125; future vehicles and waiting need readback.'},null,2));await f.finish();

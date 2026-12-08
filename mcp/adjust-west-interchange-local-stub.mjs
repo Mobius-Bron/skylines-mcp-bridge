@@ -1,0 +1,10 @@
+import{Workflow}from'./workflow.mjs';import{surveyNetworks}from'./city-survey.mjs';
+const list=(await surveyNetworks()).data.items,old=list.find(s=>s.segment_id===27832);
+if(!old||old.prefab!=='Basic Road'||old.flags.includes('Original')||Math.hypot(old.end.x+1480,old.end.z+760)>.5)throw new Error('Local dead-end target changed; inspect instead of deleting');
+const degree=list.filter(s=>(s.prefab.includes('Road')||s.prefab.startsWith('Highway'))&&(s.start_node===old.end_node||s.end_node===old.end_node)).length;
+if(degree!==1)throw new Error('Target is not a local dead end');
+const flow=await Workflow.open('west-interchange-local-deadend-adjustment');
+const quote=await flow.mutate('quote','get_live_removal_quote',{segment_id:old.segment_id});
+console.log(JSON.stringify(await flow.mutate('remove_deadend','remove_live_network',{quote_id:quote.quote_id,allow_highway_removal:false})));
+const preview=await flow.mutate('revised_exit','preview_live_network',{prefab:'HighwayRamp',start_x:-1451.254,start_z:-795.8979,start_node:23614,end_x:-1540,end_z:-720,end_node:14396,start_elevation:0,end_elevation:12,control_x:-1500,control_z:-720});
+console.log(JSON.stringify({revised_exit:preview}));await flow.finish();

@@ -1,0 +1,5 @@
+import{Workflow}from'./workflow.mjs';import{surveyNetworks}from'./city-survey.mjs';
+const f=await Workflow.open('east-research-metro-industrial-bus-loop'),nets=(await surveyNetworks()).data.items.filter(x=>/Road/.test(x.prefab));
+function nearest(x,z){const list=nets.map(s=>{const dx=s.end.x-s.start.x,dz=s.end.z-s.start.z,t=Math.max(.08,Math.min(.92,((x-s.start.x)*dx+(z-s.start.z)*dz)/(dx*dx+dz*dz)));return{s,d:Math.hypot(s.start.x+t*dx-x,s.start.z+t*dz-z)};}).sort((a,b)=>a.d-b.d);if(list[0].d>16)throw new Error('Stop too far from actual road');return list[0].s.segment_id;}
+let id;for(const[i,[x,z]]of[[2426,100],[2426,500],[2320,606],[2234,300],[2234,-100],[2330,-406],[2510,-406],[2690,-406],[2786,-100],[2600,6]].entries()){const a={segment_id:nearest(x,z),x,z};const r=await f.mutate('stop_'+i,i===0?'create_live_bus_line':'add_live_bus_stop',i===0?{name:'10 东港智造接驳',...a}:{line_id:id,...a});id=r.line_id;}
+console.log(JSON.stringify(await f.mutate('close','finish_live_bus_line',{line_id:id})));await f.finish();

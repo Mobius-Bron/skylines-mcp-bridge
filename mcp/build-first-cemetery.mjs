@@ -1,0 +1,13 @@
+import { Workflow } from './workflow.mjs';
+import { queryGame } from './bridge-client.mjs';
+const city = (await queryGame('get_city_summary')).data;
+if (!city.paused || city.city_name !== '澄湾' || city.population < 1200 || city.money_display < 22000) throw new Error('Require normal milestone unlock and reserve');
+const progression = (await queryGame('get_progression')).data;
+if (!progression.features.some(item => item.name === 'DeathCare' && item.unlocked)) throw new Error('DeathCare is still locked; prepared roads already exist, inspect the persisted workflow before any new attempt');
+const flow = await Workflow.open('first-cemetery-municipal-court');
+await flow.mutate('milestone', 'dismiss_milestone', {});
+await flow.network('east_access', { prefab: 'Basic Road', start_x: 768, start_z: 300, end_x: 768, end_z: 380 });
+await flow.network('north_access', { prefab: 'Basic Road', start_x: 768, start_z: 380, end_x: 640, end_z: 380 });
+await flow.network('power', { prefab: 'Power Line', start_x: 656, start_z: 240, end_x: 656, end_z: 400 });
+await flow.building('cemetery', { prefab: 'Cemetery', x: 704, z: 340, angle: 180 }, { budget: 800000 });
+await flow.finish();

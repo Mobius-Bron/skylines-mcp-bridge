@@ -1,0 +1,2 @@
+import{queryGame as q}from'./bridge-client.mjs';
+console.log(JSON.stringify({prefab:(await q('get_live_prefab',{name:'Solar Power Plant'})).data}));for(const building_id of[48691,22974,28402,31798]){const s=(await q('get_live_facility_status',{building_id})).data;console.log(JSON.stringify({id:building_id,flags:s.flags,problems:s.problems,power:s.power}));}for(const x of[-2600,-2744])console.log(JSON.stringify({x,between:(await q('sample_utilities',{x,z:-1240})).data}));

@@ -1,0 +1,3 @@
+import{queryGame as q}from'./bridge-client.mjs';import{writeFile}from'node:fs/promises';
+const bounds={min_x:-3160,min_z:-80,max_x:-2940,max_z:180},buildings=(await q('get_buildings',{...bounds,limit:100})).data,nodes=(await q('get_network_nodes',{...bounds,limit:200})).data,status=(await q('get_live_facility_status',{building_id:8778})).data;
+await writeFile('artifacts/verification/west-coast-cargo-harbor-before-utilities.json',JSON.stringify({at:new Date().toISOString(),buildings,nodes,status},null,2));console.log(JSON.stringify({harbor:buildings.items.find(b=>b.building_id===8778),status}));

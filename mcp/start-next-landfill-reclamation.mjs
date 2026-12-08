@@ -1,0 +1,6 @@
+import{Workflow}from'./workflow.mjs';import{queryGame as q}from'./bridge-client.mjs';import{writeFile}from'node:fs/promises';
+const f=await Workflow.open('next-legacy-landfill-23753-native-clearance');const a=(await q('get_live_city_audit')).data,s=(await q('get_live_facility_status',{building_id:23753})).data;
+if(s.prefab!=='Landfill Site'||s.waste.stored_units<7000000||s.waste.emptying||a.garbage_potential_processing_per_week_when_stocked<a.garbage_generation_per_week*1.15)throw new Error('Inspect landfill state or processing reserve');
+const result=await f.mutate('native_emptying','set_live_landfill_emptying',{building_id:23753,emptying:true});const after=(await q('get_live_facility_status',{building_id:23753})).data;
+if(after.waste.stored_units!==s.waste.stored_units)throw new Error('Unexpected immediate garbage change');
+const campaign={state:'active',session_id:f.record.session_id,building_id:23753,started_at:new Date().toISOString(),started_game_time:(await q('get_city_summary')).data.game_time,starting_units:s.waste.stored_units,managed_by:'mayor_manual_native_mode',automatic_completion_manager:false,native_start_result:result};await writeFile('artifacts/landfill-campaign.json',JSON.stringify(campaign,null,2));f.record.campaign=campaign;await f.finish();console.log(JSON.stringify(campaign));

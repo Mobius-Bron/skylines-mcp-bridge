@@ -1,0 +1,1 @@
+import{queryGame as q}from'./bridge-client.mjs';const r=(await q('get_live_roads',{min_x:-1800,min_z:-700,max_x:-1400,max_z:200,limit:500})).data.items;console.log(JSON.stringify(r.filter(s=>s.road_name==='林岚纵02路')));

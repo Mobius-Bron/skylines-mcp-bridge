@@ -1,0 +1,10 @@
+import { Workflow } from './workflow.mjs';
+import { queryGame } from './bridge-client.mjs';
+const summary = (await queryGame('get_city_summary')).data;
+if (!summary.paused || summary.money_display < 18000) throw new Error('Expected paused city and adequate reserve');
+const flow = await Workflow.open('second-wind-hill');
+await flow.building('wind', { prefab: 'Wind Turbine', x: 740, z: 740, angle: 0 }, { budget: 600000 });
+await flow.network('north_access', { prefab: 'Power Line', start_x: 560, start_z: 700, end_x: 560, end_z: 820 });
+await flow.network('hill_line', { prefab: 'Power Line', start_x: 560, start_z: 820, end_x: 740, end_z: 820 });
+await flow.network('wind_terminal', { prefab: 'Power Line', start_x: 740, start_z: 820, end_x: 740, end_z: 780 });
+await flow.finish();

@@ -1,0 +1,18 @@
+export const liveToolNames = new Set(['get_live_capabilities', 'get_live_operation', 'get_live_prefab', 'preview_live_building', 'preview_live_network', 'apply_live_construction', 'get_live_city_metrics', 'get_live_roads', 'get_live_districts', 'create_live_district', 'get_live_policies', 'set_live_policy', 'get_live_tiles', 'purchase_live_tile', 'get_live_loans', 'take_live_loan', 'get_live_transport', 'create_live_bus_line', 'add_live_bus_stop', 'finish_live_bus_line']);
+export const forwardedPrimaryWrites=['new_city','load_city','return_to_menu','set_simulation','set_camera','save_city','set_achievement_compatibility','capture_view','paint_zones','preview_network','preview_building','apply_construction','set_tax_rate','set_service_budget','rename_road','dismiss_milestone','set_info_view'];
+export const operationToolFor = (name, submissionMeta) => submissionMeta?.bridge_version ? (submissionMeta.bridge_version.endsWith('-live') ? 'get_live_operation' : 'get_operation') : liveToolNames.has(name) ? 'get_live_operation' : 'get_operation';
+for(const name of forwardedPrimaryWrites)liveToolNames.add(name);
+for(const name of ['get_live_line_routes','preview_live_metro_platforms'])liveToolNames.add(name);
+for(const name of ['get_live_transit_loads','preview_live_green_redevelopment','apply_live_green_redevelopment'])liveToolNames.add(name);
+for(const name of ['get_live_road_priority','set_live_road_priority'])liveToolNames.add(name);
+for(const name of ['get_live_line_paths','insert_live_metro_stop','remove_live_metro_stop','rename_live_line','preview_live_line_removal','remove_live_line'])liveToolNames.add(name);
+liveToolNames.add('set_live_facility_enabled');
+liveToolNames.add('set_live_cemetery_emptying');
+liveToolNames.add('rezone_live_vacant_cells');
+liveToolNames.add('get_live_pedestrian_activity');
+liveToolNames.add('get_live_pedestrian_connections');
+for(const name of ['get_live_building_diagnostics','set_live_landfill_emptying'])liveToolNames.add(name);
+for(const name of ['get_live_milestone_state','set_live_milestone_guard','show_live_milestone_panel','dismiss_live_milestone'])liveToolNames.add(name);
+for(const name of ['move_live_metro_stop','get_live_facility_status'])liveToolNames.add(name);
+for(const name of ['get_live_city_audit','get_live_net_prefab','preview_live_road_upgrade','get_live_removal_quote','remove_live_network','move_live_bus_stop','set_live_line_budget'])liveToolNames.add(name);
+for(const name of ['preview_live_building_removal','remove_live_building','create_live_metro_line','add_live_metro_stop','finish_live_metro_line','get_live_progression_conditions'])liveToolNames.add(name);

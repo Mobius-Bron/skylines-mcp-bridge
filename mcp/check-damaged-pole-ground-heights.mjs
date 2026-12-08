@@ -1,0 +1,1 @@
+import{queryGame as q}from'./bridge-client.mjs';for(const p of[{x:1872,z:-320},{x:2760,z:-1076},{x:2860,z:-1960},{x:-920,z:-2460}])console.log(JSON.stringify({p,...(await q('sample_terrain',p)).data}));

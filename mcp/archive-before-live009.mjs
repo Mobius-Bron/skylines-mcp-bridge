@@ -1,0 +1,2 @@
+import{queryGame as q}from'./bridge-client.mjs';import{writeFile}from'node:fs/promises';
+await writeFile('artifacts/verification/guardian-before009.json',JSON.stringify(await q('get_live_milestone_state'),null,2));await writeFile('artifacts/verification/transit-before009.json',JSON.stringify(await q('get_live_transport'),null,2));await writeFile('artifacts/director-stop','Live transit editing deployment and monitoring update; keep current city and process.');console.log(JSON.stringify({snapshot:true,city:(await q('get_city_summary')).data}));

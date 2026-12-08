@@ -1,0 +1,4 @@
+import{Workflow}from'./workflow.mjs';import{queryGame as q}from'./bridge-client.mjs';
+const f=await Workflow.open('west-university-distributed-cremation-services');
+for(const[label,sites]of[['east',[[-2040,-344,0],[-2040,-184,0],[-1960,-400,90]]],['west',[[-2312,-144,0],[-2296,-344,0],[-2384,-240,270]]]]){let ok=false;for(const[x,z,angle]of sites){const a={prefab:'Crematory',x,z,angle},key=label+'_'+x+'_'+z;let p;try{p=await f.mutate(key+'_check','preview_live_building',a);}catch(e){console.log(JSON.stringify({key,error:e.message}));continue;}console.log(JSON.stringify({key,p}));if(p.state==='preview_ready'){await f.building(label,a,{live:true,budget:2500000});ok=true;break;}}if(!ok)throw new Error('No safe site '+label);}await f.finish();
+console.log(JSON.stringify({old_fire:(await q('get_live_facility_status',{building_id:3048})).data}));

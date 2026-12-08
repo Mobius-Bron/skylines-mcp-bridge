@@ -1,0 +1,14 @@
+import{Workflow}from'./workflow.mjs';import{queryGame as q}from'./bridge-client.mjs';import{surveyNetworks}from'./city-survey.mjs';import{writeFile}from'node:fs/promises';
+const f=await Workflow.open('east-port-south-twelve-block-skilled-jobs-infrastructure');
+const tile=(await q('get_live_tiles')).data.items.find(t=>t.x===3&&t.z===1);if(!tile.owned)await f.mutate('southeast_land','purchase_live_tile',{x:3,z:1,max_cost_raw:1400000});
+const original=(await surveyNetworks()).data.items.filter(s=>s.flags.includes('Original')&&/Highway|Train.*Track/.test(s.prefab)).map(s=>s.segment_id);f.record.protected_original_corridors=original;await f.persist();
+await f.network('clear_clinic_corner_access',{prefab:'Small 4 Lane Road',start_x:2328,start_z:-400,start_node:13844,end_x:2360,end_z:-520},{live:true});
+const xs=[2360,2560,2780],zs=[-520,-720,-920,-1120,-1320,-1520,-1720];
+await f.network('east_existing_grid_access',{prefab:'Small 4 Lane Road',start_x:2780,start_z:-400,end_x:2780,end_z:-520},{live:true});
+for(const z of zs)for(let i=0;i<2;i++)await f.network('road_h_'+z+'_'+i,{prefab:'Small 4 Lane Road',start_x:xs[i],start_z:z,end_x:xs[i+1],end_z:z},{live:true});
+for(const x of xs)for(let i=0;i<6;i++)await f.network('road_v_'+x+'_'+i,{prefab:'Small 4 Lane Road',start_x:x,start_z:zs[i],end_x:x,end_z:zs[i+1]},{live:true});
+await f.network('water_from_real_north_east_corner',{prefab:'Water Pipe',start_x:2780,start_z:-400,end_x:2780,end_z:-520},{live:true});
+for(const z of zs)for(let i=0;i<2;i++)await f.network('water_h_'+z+'_'+i,{prefab:'Water Pipe',start_x:xs[i],start_z:z,end_x:xs[i+1],end_z:z},{live:true});
+for(const x of xs)for(let i=0;i<6;i++)await f.network('water_v_'+x+'_'+i,{prefab:'Water Pipe',start_x:x,start_z:zs[i],end_x:x,end_z:zs[i+1]},{live:true});
+for(const[label,a,b]of[['east_supply',[2820,-300],[2840,-440]],['east_upper',[2840,-440],[2840,-1100]],['east_lower',[2840,-1100],[2840,-1780]],['south_link',[2840,-1780],[2280,-1780]],['west_lower',[2280,-1780],[2280,-1140]],['west_upper',[2280,-1140],[2280,-540]]])await f.network(label,{prefab:'Power Line',start_x:a[0],start_z:a[1],end_x:b[0],end_z:b[1]},{live:true});
+const after=(await surveyNetworks()).data.items;if(original.some(id=>!after.some(s=>s.segment_id===id)))throw new Error('Original motorway or rail changed');await writeFile('artifacts/verification/south-skilled-jobs-original-corridors-preserved.json',JSON.stringify({at:new Date().toISOString(),original_ids:original,all_preserved:true},null,2));await f.finish();

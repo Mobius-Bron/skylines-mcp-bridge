@@ -1,0 +1,16 @@
+import { Workflow } from './workflow.mjs';
+import { queryGame } from './bridge-client.mjs';
+const city = (await queryGame('get_city_summary')).data;
+if (!city.paused || city.money_display < 12000) throw new Error('Retain an operating reserve');
+const flow = await Workflow.open('northwest-neighborhood-infrastructure');
+await flow.mutate('power_day', 'set_service_budget', { service: 'Electricity', budget: 150, night: false });
+await flow.mutate('power_night', 'set_service_budget', { service: 'Electricity', budget: 150, night: true });
+await flow.network('road_west', { prefab: 'Basic Road', start_x: -240, start_z: 700, end_x: -240, end_z: 900 });
+await flow.network('road_north', { prefab: 'Basic Road', start_x: -240, start_z: 900, end_x: 0, end_z: 900 });
+await flow.network('road_east', { prefab: 'Basic Road', start_x: 0, start_z: 900, end_x: 0, end_z: 700 });
+await flow.network('pipe_west', { prefab: 'Water Pipe', start_x: -240, start_z: 700, end_x: -240, end_z: 900 });
+await flow.network('pipe_north', { prefab: 'Water Pipe', start_x: -240, start_z: 900, end_x: 0, end_z: 900 });
+await flow.network('pipe_east', { prefab: 'Water Pipe', start_x: 0, start_z: 900, end_x: 0, end_z: 700 });
+await flow.network('power_offset', { prefab: 'Power Line', start_x: -200, start_z: 480, end_x: -270, end_z: 480 });
+await flow.network('power_outer', { prefab: 'Power Line', start_x: -270, start_z: 480, end_x: -270, end_z: 880 });
+await flow.finish();

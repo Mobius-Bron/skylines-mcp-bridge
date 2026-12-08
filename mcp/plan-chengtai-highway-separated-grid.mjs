@@ -1,0 +1,11 @@
+import{Workflow}from'./workflow.mjs';import{queryGame as q}from'./bridge-client.mjs';import{writeFile}from'node:fs/promises';
+const f=await Workflow.open('chengtai-highway-separated-revised-road-plan'),xs=[80,240,400,560,720],zs=[-1400,-1240,-1080,-920],roads=[];
+for(let i=0;i<xs.length;i++)for(let j=0;j<(i<3?3:2);j++)roads.push({label:'vertical_'+i+'_'+j,args:{prefab:i===2?'Small 4 Lane Road':'Basic Road',start_x:xs[i],start_z:zs[j],end_x:xs[i],end_z:zs[j+1]}});
+for(let j=0;j<zs.length;j++)for(let i=0;i<(j===3?2:4);i++)roads.push({label:'horizontal_'+j+'_'+i,args:{prefab:j===1?'Small 4 Lane Road':'Basic Road',start_x:xs[i],start_z:zs[j],end_x:xs[i+1],end_z:zs[j]}});
+const west=[[200,-2000,0,17191],[200,-1968,0],[240,-1840,0],[240,-1680,-24],[-40,-1440,-24],[-40,-1240,0],[80,-1240,0]];
+const east=[[400,-2000,0,16643],[400,-1840,0],[480,-1680,-24],[800,-1560,-24],[800,-1400,0],[720,-1400,0]];
+for(const[name,points]of[['west',west],['east',east]])for(let i=0;i<points.length-1;i++){const a=points[i],b=points[i+1],args={prefab:'Small 4 Lane Road',start_x:a[0],start_z:a[1],start_elevation:a[2],end_x:b[0],end_z:b[1],end_elevation:b[2]};if(a[3])args.start_node=a[3];roads.push({label:name+'_access_'+i,args});}
+const results=[];for(const r of roads)results.push({...r,preview:await f.mutate(r.label,'preview_live_network',r.args)});
+const nodes=(await q('get_network_nodes',{min_x:-120,max_x:900,min_z:-2040,max_z:-800,filter:'Water Pipe',limit:1000})).data;
+await writeFile('artifacts/verification/chengtai-highway-separated-road-plan.json',JSON.stringify({at:new Date().toISOString(),session_id:f.record.session_id,xs,zs,results,water_nodes:nodes.items,ready:results.filter(r=>r.preview.state==='preview_ready').length,note:'Ten blocks on the north side of original motorway, with two normal24m road underpasses. No motorway removal or surface crossings. Old16-block rectangle preview rejected and never built.'},null,2));await f.finish();console.log(JSON.stringify({ready:results.filter(r=>r.preview.state==='preview_ready').length,total:results.length,rejected:results.filter(r=>r.preview.state!=='preview_ready'),water_nodes:nodes.items.map(n=>({id:n.node_id,p:n.position,flags:n.flags}))}));
+

@@ -1,0 +1,8 @@
+import{Workflow}from'./workflow.mjs';import{queryGame as q}from'./bridge-client.mjs';import{writeFile,readFile}from'node:fs/promises';
+const f=await Workflow.open('new-district-services-and-real-city-views-'+Date.now());
+const rows=[];for(const building_id of[44866,27879,29858,13297,26370,20417,5757,29218,24972,28002,3758,14182,3915,26532]){const s=(await q('get_live_facility_status',{building_id})).data;rows.push({id:building_id,prefab:s.prefab,flags:s.flags,problems:s.problems,status:s.status,vehicles:s.own_vehicle_count});}
+const transport=(await q('get_live_transport')).data.items.filter(x=>[74,140,189,30,247].includes(x.line_id));
+const audit=(await q('get_live_city_audit')).data;
+const result={at:new Date().toISOString(),services:rows,transport,audit};await writeFile('artifacts/verification/new-district-services-current.json',JSON.stringify(result,null,2));console.log(JSON.stringify({services:rows,transport:transport.map(x=>({id:x.line_id,name:x.name,vehicles:x.vehicles,length:x.length,riders:x.resident_passengers_native_average,flags:x.flags})),dead:audit.waiting_dead}));
+for(const[label,x,z,zoom]of[['东港智造与铁路',2230,100,1500],['南岭花园初建',-500,-1990,1100]]){await f.mutate('camera_'+label,'set_camera',{x,z,angle_x:135,angle_y:65,zoom});await new Promise(r=>setTimeout(r,1500));const c=await f.mutate('capture_'+label,'capture_view',{});let png;for(let i=0;i<24;i++){try{const b=await readFile(c.path);if(b.length>24&&b.subarray(-8,-4).toString()==='IEND'){png=b;break;}}catch(e){if(e.code!=='ENOENT')throw e;}await new Promise(r=>setTimeout(r,250));}if(!png)throw new Error('Screenshot incomplete');await writeFile('docs/城市运营/图片/澄湾_'+label+'.png',png);}
+await f.finish();

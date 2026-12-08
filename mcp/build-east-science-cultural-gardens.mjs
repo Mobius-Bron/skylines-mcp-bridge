@@ -1,0 +1,12 @@
+import{Workflow}from'./workflow.mjs';import{queryGame as q}from'./bridge-client.mjs';
+const f=await Workflow.open('east-cultural-science-centre-and-anniversary-garden');
+const status=(await q('get_city_summary')).data;if(status.money_display<200000)throw new Error('Capital reserve');
+await f.network('library_corner_east_offset',{prefab:'Small 4 Lane Road',start_x:1360,start_z:-400,end_x:1440,end_z:-400},{live:true});
+await f.network('culture_avenue_beyond_library',{prefab:'Small 4 Lane Road',start_x:1440,start_z:-400,end_x:1440,end_z:-760},{live:true});
+await f.network('culture_pipe_offset',{prefab:'Water Pipe',start_x:1360,start_z:-400,end_x:1440,end_z:-400},{live:true});
+await f.network('culture_water_avenue',{prefab:'Water Pipe',start_x:1440,start_z:-400,end_x:1440,end_z:-760},{live:true});
+await f.network('eastern_power_edge',{prefab:'Power Line',start_x:1480,start_z:-320,end_x:1480,end_z:-800},{live:true});
+await f.network('southern_power_edge',{prefab:'Power Line',start_x:1480,start_z:-800,end_x:1300,end_z:-800},{live:true});
+await f.network('western_garden_supply',{prefab:'Power Line',start_x:1300,start_z:-800,end_x:1300,end_z:-540},{live:true});
+for(const[label,prefab,x,z,budget]of[['science','ScienceCenter',1416,-540,2000000],['anniversary_garden','10thAnniversary Park',1416,-680,2000000]])await f.building(label,{prefab,x,z,angle:270},{live:true,budget});
+await f.finish();

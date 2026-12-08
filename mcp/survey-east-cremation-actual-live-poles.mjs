@@ -1,0 +1,1 @@
+import{queryGame as q}from'./bridge-client.mjs';const n=(await q('get_network_nodes',{min_x:900,min_z:-500,max_x:1520,max_z:-240,filter:'Power Line',limit:300})).data.items;console.log(JSON.stringify(n.map(n=>({id:n.node_id,p:n.position,segments:n.segments}))));

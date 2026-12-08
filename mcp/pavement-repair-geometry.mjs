@@ -1,0 +1,8 @@
+export function project(s,p){const dx=s.end.x-s.start.x,dz=s.end.z-s.start.z,t=Math.max(0,Math.min(1,((p.x-s.start.x)*dx+(p.z-s.start.z)*dz)/(dx*dx+dz*dz)));const at={x:s.start.x+t*dx,z:s.start.z+t*dz};return{at,d:Math.hypot(p.x-at.x,p.z-at.z)};}
+export function intersectsBuilding(a,b,building,info,halfWidth){
+ const rad=building.angle*Math.PI/180,c=Math.cos(rad),s=Math.sin(rad),local=p=>{const x=p.x-building.position.x,z=p.z-building.position.z;return[x*c+z*s,x*s-z*c];},p=local(a),q=local(b),half=[info.width*4+halfWidth+.2,info.length*4+halfWidth+.2];let enter=0,exit=1;
+ for(let i=0;i<2;i++){const delta=q[i]-p[i];if(Math.abs(delta)<1e-8){if(Math.abs(p[i])>half[i])return false;continue;}let lo=(-half[i]-p[i])/delta,hi=(half[i]-p[i])/delta;if(lo>hi)[lo,hi]=[hi,lo];enter=Math.max(enter,lo);exit=Math.min(exit,hi);if(enter>exit)return false;}return true;
+}
+export function localRoads(all){return all.filter(s=>/Road/.test(s.prefab)&&!/Highway|Bridge|Elevated|Tunnel|One.?way/i.test(s.prefab)&&!s.flags.includes('Untouchable'));}
+export function roadRouteExists(all,from,to){const edges=new Map();for(const s of all.filter(s=>/Road/.test(s.prefab)))for(const[a,b]of[[s.start_node,s.end_node],[s.end_node,s.start_node]]){if(!edges.has(a))edges.set(a,new Set());edges.get(a).add(b);}const seen=new Set(),queue=[from];while(queue.length){const n=queue.shift();if(n===to)return true;if(seen.has(n))continue;seen.add(n);for(const x of edges.get(n)??[])if(!seen.has(x))queue.push(x);}return false;}
+export function roadPositionsConnected(all,a,b){const roads=localRoads(all),nearest=p=>roads.map(s=>({s,...project(s,p)})).sort((x,y)=>x.d-y.d)[0],x=nearest(a),y=nearest(b);return x?.d<2&&y?.d<2&&roadRouteExists(all,x.s.start_node,y.s.start_node);}

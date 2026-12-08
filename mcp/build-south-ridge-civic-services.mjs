@@ -1,0 +1,6 @@
+import{Workflow}from'./workflow.mjs';
+const f=await Workflow.open('south-ridge-garden-complete-civic-services');
+for(const[label,prefab,x,z,angle,budget]of[
+['metro','Metro Entrance',-640,-1776,180,1500000],['clinic','medicalclinicEU',-720,-1776,180,1000000],['fire_headquarters','Fire_Station_EU',-560,-1776,180,6000000],['primary','Elementary_School_EU',-440,-1776,180,1000000],['wealth_statue','StatueOfWealth',-360,-1776,180,2500000],['police_headquarters','Police Headquarters EU',-240,-1776,180,6000000],['crematory','Crematory',-776,-2100,90,2500000],['eldercare','Eldercare 01',-740,-2224,0,2200000],['library','Library 01',-600,-2240,0,2200000],['garden','JapaneseGarden',-460,-2224,0,250000],['high_school','highschool_EU',-320,-2224,0,2400000],['child_health','Child Health Center 01',-176,-2100,90,1800000]]){
+const a={prefab,x,z,angle};let p;try{p=await f.mutate(label+'_check','preview_live_building',a);}catch(e){console.log(JSON.stringify({label,error:e.message}));continue;}console.log(JSON.stringify({label,p}));if(p.state==='preview_ready')await f.building(label,a,{live:true,budget});}
+if(!f.record.steps.metro_apply)throw new Error('Metro required before housing');await f.finish();

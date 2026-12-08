@@ -1,0 +1,9 @@
+import{Workflow}from'./workflow.mjs';import{queryGame as q}from'./bridge-client.mjs';import{readFile,writeFile}from'node:fs/promises';
+const f=await Workflow.open('deathcare-collection-recovery-service-reserve'),before=(await q('get_live_city_audit')).data;
+const campaign=JSON.parse(await readFile('artifacts/cemetery-campaign.json','utf8')),facility=(await q('get_live_facility_status',{building_id:45992})).data;
+const changes=[];if(facility.deathcare.emptying)changes.push(await f.mutate('restore_north_grave_intake','set_live_cemetery_emptying',{building_id:45992,emptying:false}));
+const afterMode=(await q('get_live_facility_status',{building_id:45992})).data;if(afterMode.deathcare.stored_bodies_buffer!==facility.deathcare.stored_bodies_buffer)throw new Error('Unexpected corpse count change from mode switch');
+campaign.previous_state=campaign.state;campaign.state='suspended_for_deathcare_collection';campaign.suspended_at=new Date().toISOString();campaign.note='Incoming corpse collection has priority over cemetery-to-crematorium transfer during backlog; stored bodies remain untouched.';await writeFile('artifacts/cemetery-campaign.json',JSON.stringify(campaign,null,2));
+for(const night of[false,true])changes.push(await f.mutate(night?'healthcare_night':'healthcare_day','set_service_budget',{service:'HealthCare',budget:150,night}));
+await writeFile('artifacts/verification/deathcare-service-collection-reserve.json',JSON.stringify({at:new Date().toISOString(),before,facility,afterMode,changes,note:'Native budget and normal cemetery mode only. Restores2160 available grave spaces for local incoming bodies; no corpse counters or vehicles directly edited. Vehicle dispatch must be observed after simulation resumes.'},null,2));await f.finish();console.log(JSON.stringify({grave_spaces:3000-afterMode.deathcare.stored_bodies_buffer,healthcare_budget:150,waiting_dead:before.waiting_dead}));
+

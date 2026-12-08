@@ -1,0 +1,3 @@
+import{Workflow}from'./workflow.mjs';import{readFile,writeFile}from'node:fs/promises';
+const f=await Workflow.open('east-ridge-and-city-real-views-'+Date.now());
+for(const[label,x,z,zoom,ax,ay]of[['东岭巨石文苑',500,-2310,1150,135,60],['双线城市总览',-400,-750,4000,135,70]]){await f.mutate('camera_'+label,'set_camera',{x,z,angle_x:ax,angle_y:ay,zoom});await new Promise(r=>setTimeout(r,1500));const c=await f.mutate('capture_'+label,'capture_view',{});let png;for(let i=0;i<24;i++){try{const b=await readFile(c.path);if(b.length>24&&b.subarray(-8,-4).toString()==='IEND'){png=b;break;}}catch{}await new Promise(r=>setTimeout(r,250));}if(!png)throw new Error('Image incomplete');await writeFile('docs/城市运营/图片/澄湾_'+label+'.png',png);}await f.finish();

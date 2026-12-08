@@ -1,0 +1,10 @@
+import{Workflow}from'./workflow.mjs';import{queryGame as q}from'./bridge-client.mjs';import{readFile}from'node:fs/promises';
+const f=await Workflow.open('qingyan-walkable-clean-office-district-opening');const civic=JSON.parse(await readFile('artifacts/workflows/qingyan-civic-tower-local-solar-and-metro.json','utf8')).built;
+for(const b of Object.values(civic)){const s=(await q('get_live_facility_status',{building_id:b.building_id})).data;if(!s.flags.includes('Active')||/Electricity|WaterNotConnected|Sewage/.test(s.problems))throw new Error('Facility not supplied: '+b.building_id+' '+s.problems);}
+const line=(await q('get_live_line_paths',{line_id:48})).data;if(!line.line.stops.some(n=>Math.hypot(n.position.x-1256,n.position.z+2292)<20)||!line.line.vehicles||line.paths.some(p=>p.flags.includes('PathFailed')))throw new Error('Operating metro required');
+for(const x of[1040,1200])for(const[start_z,end_z]of[[-2336,-2464],[-2496,-2624]])await f.network('walk_'+x+'_'+start_z,{prefab:'Pedestrian Pavement',start_x:x,start_z,end_x:x,end_z},{live:true});
+for(const[label,a,b]of[['tower_court',[976,-2688],[1104,-2688]],['library_court',[1136,-2688],[1264,-2688]]])await f.network(label,{prefab:'Pedestrian Pavement',start_x:a[0],start_z:a[1],end_x:b[0],end_z:b[1]},{live:true});
+const d=await f.mutate('district','create_live_district',{name:'青砚商务园',min_x:916,min_z:-2840,max_x:1312,max_z:-2204});for(const policy of['FreeTransport','Recycling'])await f.mutate('policy_'+policy,'set_live_policy',{district_id:d.district_id,policy,enabled:true});
+const shop=await f.mutate('neighborhood_shops','paint_zones',{min_x:1132,min_z:-2476,max_x:1268,max_z:-2444,zone:'CommercialLow'});
+const office=await f.mutate('clean_offices','paint_zones',{min_x:972,min_z:-2788,max_x:1268,max_z:-2332,zone:'Office'});
+f.record.opening={district:d,shops:shop.changed_cells,offices:office.changed_cells,metro_station:37130,landmark:1601,walking_paths:6};await f.finish();console.log(JSON.stringify(f.record.opening));

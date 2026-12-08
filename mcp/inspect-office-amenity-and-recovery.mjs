@@ -1,0 +1,4 @@
+import{queryGame as q}from'./bridge-client.mjs';import{writeFile}from'node:fs/promises';
+const p=(await q('get_live_prefab',{name:'JapaneseGarden'})).data,a=(await q('get_live_city_audit')).data,loads=(await q('get_live_transit_loads')).data;
+await writeFile('artifacts/verification/office-green-amenity-and-recovery-status.json',JSON.stringify({at:new Date().toISOString(),park:p,audit:a,loads},null,2));console.log(JSON.stringify({park:{owned:p.owned_content_available,unlocked:p.unlocked,width:p.width,length:p.length,cost:p.construction_cost_raw,entertainment:p.provider_fields_native_units.m_entertainmentAccumulation,radius:p.provider_fields_native_units.m_entertainmentRadius},waiting_dead:a.waiting_dead,unemployment:a.unemployment_percent,traffic:a.traffic_flow_percent,office:a.office_native,education:a.education_employment_native,bus18:loads.lines.filter(l=>l.line_id===178).map(l=>({on:l.onboard,cap:l.capacity,waiting:l.waiting,vehicles:l.vehicles.length}))}));
+

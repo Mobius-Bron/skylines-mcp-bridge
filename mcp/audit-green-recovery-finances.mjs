@@ -1,0 +1,3 @@
+import{queryGame as q}from'./bridge-client.mjs';import{writeFile}from'node:fs/promises';
+const e=(await q('get_economy')).data,a=(await q('get_live_city_audit')).data;await writeFile('artifacts/verification/green-city-recovery-finances-and-waste.json',JSON.stringify({at:new Date().toISOString(),economy:e,audit:a},null,2));console.log(JSON.stringify({economy:e,waiting_dead:a.waiting_dead,unemployment:a.unemployment_percent,garbage:[a.garbage_generation_per_week,a.garbage_effective_processing_per_week,a.garbage_potential_processing_per_week_when_stocked],offices:a.office_native,industry:a.industrial_native}));
+

@@ -1,0 +1,4 @@
+import{queryGame as q}from'./bridge-client.mjs';import{readFile,writeFile}from'node:fs/promises';
+const b=JSON.parse(await readFile('artifacts/workflows/qingyan-civic-tower-local-solar-and-metro.json','utf8')).built,r={at:new Date().toISOString(),city:(await q('get_city_summary')).data,facilities:[],metro:(await q('get_live_line_paths',{line_id:48})).data};
+for(const[role,s]of Object.entries(b))r.facilities.push({role,...(await q('get_live_facility_status',{building_id:s.building_id})).data});
+await writeFile('artifacts/verification/qingyan-operating-observation-current.json',JSON.stringify(r,null,2));console.log(JSON.stringify({city:r.city,facilities:r.facilities.map(b=>({role:b.role,id:b.building_id,flags:b.flags,problems:b.problems,status:b.status})),metro:{ready:r.metro.all_paths_ready,line:r.metro.line,paths:r.metro.paths.map(p=>({id:p.segment_id,flags:p.flags,length:p.length}))}}));

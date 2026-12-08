@@ -1,0 +1,13 @@
+import{Workflow}from'./workflow.mjs';import{queryGame as q}from'./bridge-client.mjs';import{surveyNetworks}from'./city-survey.mjs';import{readFile,writeFile}from'node:fs/promises';
+const f=await Workflow.open('chengtai-m4-inner-city-direct-service'),plan=JSON.parse(await readFile('artifacts/verification/chengtai-m4-native-direct-route-plan.json','utf8'));
+if(plan.session_id!==f.record.session_id||plan.ready!==2)throw new Error('Two valid native metro branches required');for(const id of[32380,28446,47544]){const s=(await q('get_live_facility_status',{building_id:id})).data;if(!s.flags.includes('Active')||s.problems!=='None')throw new Error('Real station supply required '+id);}
+const before=(await surveyNetworks()).data.items,protectedIds=before.filter(s=>/Road|Highway|Train.*Track|Metro.*Track|Power Line/.test(s.prefab)).map(s=>s.segment_id);
+for(const p of plan.results)await f.network(p.label,p.args,{live:true,budget:p.preview.cost_raw});
+const after=(await surveyNetworks()).data.items;if(protectedIds.some(id=>!after.some(s=>s.segment_id===id)))throw new Error('Inspect pre-existing protected network changes');
+const line=await f.mutate('start_line','create_live_metro_line',{name:'M4 澄台城市直达线',station_id:32380});f.record.line_id=line.line_id;await f.persist();
+for(const[i,station_id]of[28446,47544,28446].entries())await f.mutate('stop_'+i,'add_live_metro_stop',{line_id:line.line_id,station_id});
+await f.mutate('close_line','finish_live_metro_line',{line_id:line.line_id});await f.mutate('native_capacity','set_live_line_budget',{line_id:line.line_id,budget:150});
+const observations=[],ready=new Map();let last;
+for(let i=0;i<40;i++){last=(await q('get_live_line_paths',{line_id:line.line_id})).data;observations.push({at:new Date().toISOString(),...last});for(const p of last.paths)if(p.ready)ready.set(p.segment_id,(ready.get(p.segment_id)??0)+1);if(last.line.vehicles>0&&last.paths.every(p=>(ready.get(p.segment_id)??0)>=3))break;await new Promise(r=>setTimeout(r,1500));}
+const report={at:new Date().toISOString(),line:last.line,observations,ready:Object.fromEntries(ready),original_protected_networks_preserved:true,note:'Normal native two new connections totaling101080 construction currency. M4 is SouthCampus–Chengtai–EastRidge–Chengtai; private growth still unopened. Shared transfer platforms require continued queue and load observation.'};await writeFile('artifacts/verification/chengtai-m4-inner-city-direct-service.json',JSON.stringify(report,null,2));if(!last.line.vehicles||last.paths.some(p=>(ready.get(p.segment_id)??0)<3))throw new Error('Inspect native line paths before residential opening');await f.finish();console.log(JSON.stringify({line:last.line,ready:report.ready}));
+

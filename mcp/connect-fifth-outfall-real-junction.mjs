@@ -1,0 +1,5 @@
+import{Workflow}from'./workflow.mjs';import{queryGame as q}from'./bridge-client.mjs';
+const f=await Workflow.open('fifth-outfall-real-junction-completion');
+const ns=(await q('get_network_nodes',{min_x:-250,min_z:180,max_x:150,max_z:460,filter:'Water Pipe',limit:300})).data.items.filter(n=>n.node_id!==15648).sort((a,b)=>Math.hypot(a.position.x+117.3,a.position.z-400)-Math.hypot(b.position.x+117.3,b.position.z-400));
+let ok=false;for(const n of ns.slice(0,12)){const s=(await q('sample_utilities',{x:n.position.x,z:n.position.z})).data;if(!s.water||!s.sewage)continue;const args={prefab:'Water Pipe',start_x:n.position.x,start_z:n.position.z,start_node:n.node_id,end_x:-117.3,end_z:400,end_node:15648};const label='join_'+n.node_id;const p=await f.mutate(label+'_check','preview_live_network',args);if(p.state==='preview_ready'){await f.network(label,args,{live:true});ok=true;break;}}
+if(!ok)throw new Error('No valid connected pipe junction');await f.finish();console.log(JSON.stringify({source_nodes:ns.map(n=>({id:n.node_id,p:n.position})),outfall:(await q('get_live_facility_status',{building_id:27021})).data}));

@@ -1,0 +1,18 @@
+# Third-party checkouts are reconstructed from references.lock.json.
+/reference/
+/artifacts/
+/.tools/
+**/bin/
+**/obj/
+**/node_modules/
+**/__pycache__/
+.vs/
+.idea/
+.env
+.env.*
+!.env.example
+# Local bridge credentials and game saves must not enter source control.
+bridge.json
+*.crp
+*.dll
+*.pdb

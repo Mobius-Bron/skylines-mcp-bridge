@@ -1,0 +1,3 @@
+import{queryGame as q}from'./bridge-client.mjs';import{readFile,writeFile}from'node:fs/promises';
+const old=JSON.parse(await readFile('artifacts/verification/city-planning-surface-current.json','utf8')).buildings.find(b=>b.building_id===10337);let current;try{current=(await q('get_live_facility_status',{building_id:10337})).data;}catch(e){current={error:e.message};}
+const report={at:new Date().toISOString(),old,current,note:'The infrastructure ledger originally called any prefab change a loss. Compare position/identity before attributing demolition; natural upgrades can keep the same building ID.'};await writeFile('artifacts/verification/northbank-building-10337-attribution.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report));

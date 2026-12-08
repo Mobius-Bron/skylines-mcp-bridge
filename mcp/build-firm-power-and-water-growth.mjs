@@ -1,0 +1,15 @@
+import{Workflow}from'./workflow.mjs';import{queryGame}from'./bridge-client.mjs';
+const city=(await queryGame('get_city_summary')).data;if(city.money_display<70000)throw new Error('Require utility investment funds');
+const flow=await Workflow.open('firm-power-oil-and-fourth-water-tower');
+await flow.network('energy_access',{prefab:'Small 4 Lane Road',start_x:-1980,start_z:-1240,end_x:-2140,end_z:-1240},{live:true});
+await flow.network('energy_water',{prefab:'Water Pipe',start_x:-1980,start_z:-1240,end_x:-2140,end_z:-1240},{live:true});
+const oil=await flow.building('oil',{prefab:'Oil Power Plant',x:-2060,z:-1264,angle:0},{live:true,budget:5000000});
+await flow.network('power_drop',{prefab:'Power Line',start_x:-1720,start_z:-1280,start_node:6718,end_x:-1720,end_z:-1400},{live:true});
+await flow.network('power_back',{prefab:'Power Line',start_x:-1720,start_z:-1400,end_x:-2140,end_z:-1400},{live:true});
+const nodes=(await queryGame('get_network_nodes',{min_x:-2130,min_z:-1405,max_x:-1980,max_z:-1395,filter:'Power Line',limit:100})).data.items;
+const source=nodes.sort((a,b)=>Math.abs(a.position.x-oil.details.position.x)-Math.abs(b.position.x-oil.details.position.x))[0];if(!source)throw new Error('Oil grid source missing');
+await flow.network('power_oil_terminal',{prefab:'Power Line',start_x:source.position.x,start_z:source.position.z,start_node:source.node_id,end_x:source.position.x,end_z:oil.details.position.z-60},{live:true});
+await flow.building('fourth_tower',{prefab:'Water Tower',x:-2200,z:-80,angle:0},{live:true,budget:350000});
+await flow.network('water_tower_link',{prefab:'Water Pipe',start_x:-2080,start_z:-100,end_x:-2200,end_z:-80},{live:true});
+await flow.network('water_tower_power',{prefab:'Power Line',start_x:-2140,start_z:-100,start_node:14415,end_x:-2182,end_z:-80},{live:true});
+await flow.finish();

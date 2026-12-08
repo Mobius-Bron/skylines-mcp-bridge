@@ -1,0 +1,2 @@
+import{Workflow}from'./workflow.mjs';
+const f=await Workflow.open('east-ridge-native-metro-site-selection');let ok=false;for(const x of[380,400,420,620,640]){const a={prefab:'Metro Entrance',x,z:-1976,angle:180};try{const p=await f.mutate('candidate_'+x,'preview_live_building',a);console.log(JSON.stringify({x,p}));if(p.state==='preview_ready'){await f.building('selected_metro',a,{live:true,budget:1500000});ok=true;break;}}catch(e){console.log(JSON.stringify({x,error:e.message}));}}if(!ok)throw new Error('No safe station site');await f.finish();

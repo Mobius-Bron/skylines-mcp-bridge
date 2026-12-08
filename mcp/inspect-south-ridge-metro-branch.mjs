@@ -1,0 +1,3 @@
+import{queryGame as q}from'./bridge-client.mjs';import{writeFile}from'node:fs/promises';
+const bounds={min_x:-1200,min_z:-1860,max_x:-540,max_z:-1620},n=(await q('get_networks',{...bounds,limit:1000})).data.items.filter(s=>s.prefab==='Metro Track'),nodes=new Map();for(const s of n)for(const k of['start','end'])nodes.set(s[k+'_node'],s[k]);
+const result={at:new Date().toISOString(),tracks:n,candidates:[...nodes].map(([id,p])=>({id,p,segments:n.filter(s=>s.start_node===id||s.end_node===id).map(s=>({id:s.segment_id,a:s.start,b:s.end,start_direction:s.start_direction,end_direction:s.end_direction}))}))};await writeFile('artifacts/verification/south-ridge-metro-branch-site.json',JSON.stringify(result,null,2));console.log(JSON.stringify(result.candidates));
